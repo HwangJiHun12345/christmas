@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101b46">
+    <meta name="description" content="크리스마스 행사 일정과 프로그램, 장소를 안내합니다.">
+    <title>Christmas Event Guide | Merry Christmas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <div class="crossfade-stage" data-crossfade-stage>
+        <section class="christmas-card" aria-label="크리스마스 밤 인사말">
+          <div class="sky" aria-hidden="true"></div>
+          <div class="vignette" aria-hidden="true"></div>
+          <div class="starfield" aria-hidden="true"></div>
+          <div class="snowfall" aria-hidden="true"></div>
+
+          <header class="greeting">
+            <p class="eyebrow"><span></span> A WINTER NIGHT <span></span></p>
+            <h1>Merry <em>Christmas</em></h1>
+            <div class="greeting-rule" aria-hidden="true">
+              <span></span><i></i><span></span>
+            </div>
+            <p class="message">May the quiet magic of the season<br>find its way to you.</p>
+          </header>
+
+          <footer class="signature">
+            <span class="signature-star" aria-hidden="true">✦</span>
+            <p>WISHING YOU A SEASON FULL OF WONDER</p>
+          </footer>
+        </section>
+
+        <section class="crossfade-panel">
+          <img class="crossfade-ribbon" src="images/ribbon.png" alt="">
+          <span class="ribbon-lamp-glow" aria-hidden="true"></span>
+          <img class="crossfade-leaf" src="images/leaf.png" alt="">
+          <div class="crossfade-snowfall" aria-hidden="true"></div>
+          <div class="crossfade-panel__content">
+            <p class="crossfade-eyebrow">CHRISTMAS EVENT GUIDE</p>
+            <h2>크리스마스의<br>다음 이야기</h2>
+            <p class="crossfade-copy">스크롤을 내려 행사 소식을 만나보세요.</p>
+            <div class="countdown-panel" aria-labelledby="countdown-heading">
+              <div class="countdown-inner">
+                <p class="section-eyebrow section-eyebrow--light">THE MOST WONDERFUL TIME</p>
+                <h3 class="section-heading" id="countdown-heading">크리스마스까지</h3>
+                <div class="countdown" data-countdown-target="2026-12-25T00:00:00+09:00" role="timer" aria-label="크리스마스 카운트다운" aria-live="off">
+                  <div class="countdown-unit"><span data-countdown-days>--</span><small>일</small></div>
+                  <div class="countdown-unit"><span data-countdown-hours>--</span><small>시</small></div>
+                  <div class="countdown-unit"><span data-countdown-minutes>--</span><small>분</small></div>
+                  <div class="countdown-unit"><span data-countdown-seconds>--</span><small>초</small></div>
+                </div>
+                <p class="countdown-note" data-countdown-message role="status">행사 날짜 확정 전까지 2026년 12월 25일을 기준으로 표시합니다.</p>
+              </div>
+            </div>
+            <span class="crossfade-cue" aria-hidden="true">⌄</span>
+          </div>
+        </section>
+      </div>
+
+      <div class="event-content">
+        <section class="event-section event-overview" aria-labelledby="event-heading">
+          <div class="event-section__inner">
+            <p class="section-eyebrow">CHRISTMAS EVENT GUIDE</p>
+            <h2 class="section-heading" id="event-heading">크리스마스 행사 안내</h2>
+            <p class="section-intro">따뜻한 마음과 반짝이는 순간이 함께하는 크리스마스에 초대합니다.</p>
+
+            <div class="event-summary" aria-label="행사 기본 정보">
+              <p class="event-summary__item"><span>행사명</span><strong>미정</strong></p>
+              <p class="event-summary__item"><span>행사 날짜</span><strong>미정</strong></p>
+              <p class="event-summary__item"><span>행사 시간</span><strong>미정</strong></p>
+            </div>
+
+            <div class="location-list" id="location-cards">
+              <h3 class="location-list__heading">행사 장소</h3>
+              <p class="location-list__hint">카드를 누르면 장소 사진과 설명을 볼 수 있어요.</p>
+              <div class="location-grid">
+                <button class="location-card" type="button" data-location-id="1" aria-haspopup="dialog" aria-controls="location-dialog">
+                  <span class="location-card__image location-art location-art--1" aria-hidden="true"></span>
+                  <span class="location-card__image-label">사진 준비 중</span>
+                  <span class="location-card__caption"><span><small>LOCATION 01</small><strong>장소 1</strong></span><span class="location-card__arrow" aria-hidden="true">＋</span></span>
+                </button>
+                <button class="location-card" type="button" data-location-id="2" aria-haspopup="dialog" aria-controls="location-dialog">
+                  <span class="location-card__image location-art location-art--2" aria-hidden="true"></span>
+                  <span class="location-card__image-label">사진 준비 중</span>
+                  <span class="location-card__caption"><span><small>LOCATION 02</small><strong>장소 2</strong></span><span class="location-card__arrow" aria-hidden="true">＋</span></span>
+                </button>
+                <button class="location-card" type="button" data-location-id="3" aria-haspopup="dialog" aria-controls="location-dialog">
+                  <span class="location-card__image location-art location-art--3" aria-hidden="true"></span>
+                  <span class="location-card__image-label">사진 준비 중</span>
+                  <span class="location-card__caption"><span><small>LOCATION 03</small><strong>장소 3</strong></span><span class="location-card__arrow" aria-hidden="true">＋</span></span>
+                </button>
+                <button class="location-card" type="button" data-location-id="4" aria-haspopup="dialog" aria-controls="location-dialog">
+                  <span class="location-card__image location-art location-art--4" aria-hidden="true"></span>
+                  <span class="location-card__image-label">사진 준비 중</span>
+                  <span class="location-card__caption"><span><small>LOCATION 04</small><strong>장소 4</strong></span><span class="location-card__arrow" aria-hidden="true">＋</span></span>
+                </button>
+                <button class="location-card" type="button" data-location-id="5" aria-haspopup="dialog" aria-controls="location-dialog">
+                  <span class="location-card__image location-art location-art--5" aria-hidden="true"></span>
+                  <span class="location-card__image-label">사진 준비 중</span>
+                  <span class="location-card__caption"><span><small>LOCATION 05</small><strong>장소 5</strong></span><span class="location-card__arrow" aria-hidden="true">＋</span></span>
+                </button>
+              </div>
+              <dialog class="location-modal" id="location-dialog" aria-labelledby="location-dialog-title">
+                <article class="location-detail-card location-modal__card">
+                  <div class="location-detail__image location-art location-art--1" data-location-dialog-image role="img" aria-label="장소 1 사진 준비 중">
+                    <span class="location-detail__image-label">장소 사진 준비 중</span>
+                  </div>
+                  <div class="location-detail__content location-modal__content">
+                    <button class="location-modal__close" type="button" data-location-dialog-close aria-label="닫기">×</button>
+                    <p class="section-eyebrow">CHRISTMAS EVENT GUIDE</p>
+                    <h2 class="location-detail__title" id="location-dialog-title" data-location-dialog-title>장소 1</h2>
+                    <p class="location-detail__description" data-location-dialog-description>장소 사진과 자세한 설명은 추후 추가할 예정입니다.</p>
+                  </div>
+                </article>
+              </dialog>
+            </div>
+          </div>
+        </section>
+
+        <section class="event-section program-section" aria-labelledby="program-heading">
+          <div class="event-section__inner">
+            <p class="section-eyebrow">A LITTLE CHRISTMAS MAGIC</p>
+            <h2 class="section-heading" id="program-heading">행사 프로그램</h2>
+            <p class="section-intro">함께 웃고 나누는 즐거운 시간을 준비하고 있어요.</p>
+            <ol class="program-list">
+              <li class="program-card"><span class="program-number">01</span><h3>크리스마스 오프닝</h3></li>
+              <li class="program-card"><span class="program-number">02</span><h3>이벤트 및 레크리에이션</h3></li>
+              <li class="program-card"><span class="program-number">03</span><h3>선물 교환</h3></li>
+              <li class="program-card"><span class="program-number">04</span><h3>기념 촬영</h3></li>
+              <li class="program-card"><span class="program-number">05</span><h3>행사 종료</h3></li>
+            </ol>
+            <p class="program-note">※ 실제 프로그램은 추후 확정됩니다.</p>
+          </div>
+        </section>
+
+        <section class="music-section" aria-labelledby="music-heading">
+          <div class="event-section__inner music-inner">
+            <div>
+              <p class="section-eyebrow">A SOUND OF THE SEASON</p>
+              <h2 class="music-heading" id="music-heading">크리스마스 음악</h2>
+            </div>
+            <div class="music-control">
+              <button class="music-button" type="button" disabled aria-describedby="music-note">♫ 배경 음악 준비 중</button>
+              <p class="music-note" id="music-note">음원 파일이 준비되면 재생 버튼을 활성화할게요.</p>
+            </div>
+          </div>
+        </section>
+
+        <footer class="event-footer">
+          <span aria-hidden="true">✦</span>
+          <p>행사 정보는 확정되는 대로 업데이트됩니다.</p>
+        </footer>
+      </div>
+    </main>
+  </body>
+</html>
