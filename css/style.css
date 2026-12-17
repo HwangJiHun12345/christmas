@@ -56,7 +56,7 @@ body {
     radial-gradient(ellipse at 50% 34%, rgb(181 72 87 / 18%), transparent 58%),
     linear-gradient(112deg, rgb(255 235 226 / 4%) 0%, transparent 34%, rgb(24 0 8 / 10%) 68%, rgb(255 225 220 / 3%) 100%),
     repeating-linear-gradient(90deg, rgb(255 242 235 / 1.4%) 0 1px, transparent 1px 3px);
-  opacity: var(--crossfade-progress, 0);
+  opacity: calc(var(--crossfade-progress, 0) * (1 - var(--page-three-progress, 0)));
 }
 
 .crossfade-panel::before {
@@ -440,6 +440,15 @@ html {
   overflow: hidden;
   background: #fff8e7;
   color: #23334d;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .event-content {
+    z-index: 3;
+    margin-top: -100svh;
+    padding-top: 100svh;
+    opacity: var(--page-three-progress, 1);
+  }
 }
 
 .event-content::before {
@@ -1101,8 +1110,16 @@ html {
   backdrop-filter: blur(5px);
 }
 
+.location-modal[open]::backdrop {
+  animation: location-modal-backdrop-in 260ms ease-out both;
+}
+
 .location-modal__card {
   position: relative;
+}
+
+.location-modal[open] .location-modal__card {
+  animation: location-modal-enter 340ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .location-modal .location-detail__image {
@@ -1112,6 +1129,43 @@ html {
 .location-modal__content {
   position: relative;
   padding-top: 5rem;
+}
+
+.location-modal [hidden] {
+  display: none;
+}
+
+.location-modal__info {
+  display: grid;
+  gap: 0.8rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+}
+
+.location-modal__info > div {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid rgb(38 68 53 / 12%);
+}
+
+.location-modal__info dt {
+  color: #667064;
+  font-size: 0.8rem;
+}
+
+.location-modal__info dd {
+  margin: 0;
+  color: #23334d;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.location-modal__info a {
+  color: #315b4a;
+  text-underline-offset: 0.15em;
 }
 
 .location-modal__close {
@@ -1157,9 +1211,35 @@ html {
   to { background-position: 0 180px, 40px 275px; }
 }
 
+@keyframes location-modal-enter {
+  from { opacity: 0; transform: translateY(1rem) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes location-modal-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 @media (max-width: 760px) {
   .event-summary {
     width: 100%;
+  }
+
+  .location-modal__card {
+    grid-template-columns: 1fr;
+  }
+
+  .location-modal .location-detail__image {
+    min-height: clamp(12rem, 32vh, 20rem);
+  }
+
+  .location-modal__content {
+    padding: 4.5rem clamp(1.25rem, 4vw, 2rem) 2rem;
+  }
+
+  .location-modal .location-detail__title {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
   }
 
   .location-grid {

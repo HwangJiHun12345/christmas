@@ -87,8 +87,14 @@ if (crossfadeStage && !reducedMotion.matches) {
     const progress = transitionDistance > 0
       ? Math.min(Math.max(scrollOffset / transitionDistance, 0), 1)
       : 1;
+    const pageThreeTransitionStart = Math.max(crossfadeStage.offsetHeight - viewportHeight, 0);
+    const pageThreeProgress = Math.min(
+      Math.max((scrollOffset - pageThreeTransitionStart) / viewportHeight, 0),
+      1
+    );
 
     crossfadeStage.style.setProperty("--crossfade-progress", progress.toFixed(3));
+    document.documentElement.style.setProperty("--page-three-progress", pageThreeProgress.toFixed(3));
     greeting.style.setProperty("--greeting-scroll-offset", `${(-64 * progress).toFixed(1)}px`);
     crossfadeFrame = 0;
   };
@@ -156,11 +162,22 @@ const locationDialog = document.querySelector("#location-dialog");
 if (locationGrid && locationDialog) {
   const dialogTitle = locationDialog.querySelector("[data-location-dialog-title]");
   const dialogImage = locationDialog.querySelector("[data-location-dialog-image]");
+  const dialogImageLabel = locationDialog.querySelector("[data-location-dialog-image-label]");
   const dialogDescription = locationDialog.querySelector("[data-location-dialog-description]");
+  const dialogInfo = locationDialog.querySelector("[data-location-dialog-info]");
+  const dialogAddress = locationDialog.querySelector("[data-location-dialog-address]");
+  const dialogPhone = locationDialog.querySelector("[data-location-dialog-phone]");
+  const dialogMap = locationDialog.querySelector("[data-location-dialog-map]");
   const closeDialogButton = locationDialog.querySelector("[data-location-dialog-close]");
+  const naverMapPlace = {
+    name: "크리스피크림도넛 롯데백화점 광주점",
+    address: "광주광역시 동구 독립로 268, 롯데백화점 광주점 지하 1층",
+    phone: "0507-1385-1070",
+    mapUrl: "https://map.naver.com/p/entry/place/1054553067?lng=126.9120563&lat=35.1545675&placePath=%2Fhome&entry=plt&searchType=place"
+  };
   let openingCard = null;
 
-  if (!dialogTitle || !dialogImage || !dialogDescription || !closeDialogButton) {
+  if (!dialogTitle || !dialogImage || !dialogImageLabel || !dialogDescription || !dialogInfo || !dialogAddress || !dialogPhone || !dialogMap || !closeDialogButton) {
     console.error("The location dialog is missing required content.");
   } else {
     locationGrid.addEventListener("click", (event) => {
@@ -177,11 +194,24 @@ if (locationGrid && locationDialog) {
         return;
       }
 
-      dialogTitle.textContent = `장소 ${placeId}`;
+      const locationInfo = placeId === "4" ? naverMapPlace : null;
+      dialogTitle.textContent = locationInfo ? locationInfo.name : `장소 ${placeId}`;
+      dialogDescription.hidden = Boolean(locationInfo);
       dialogDescription.textContent = "장소 사진과 자세한 설명은 추후 추가할 예정입니다.";
+      dialogInfo.hidden = !locationInfo;
+      dialogMap.hidden = !locationInfo;
+
+      if (locationInfo) {
+        dialogAddress.textContent = locationInfo.address;
+        dialogPhone.textContent = locationInfo.phone;
+        dialogPhone.href = `tel:${locationInfo.phone.replace(/-/g, "")}`;
+        dialogMap.href = locationInfo.mapUrl;
+      }
+
       dialogImage.classList.remove("location-art--1", "location-art--2", "location-art--3", "location-art--4", "location-art--5");
       dialogImage.classList.add(`location-art--${placeId}`);
-      dialogImage.setAttribute("aria-label", `장소 ${placeId} 사진 준비 중`);
+      dialogImageLabel.textContent = locationInfo ? "매장 사진 준비 중" : "장소 사진 준비 중";
+      dialogImage.setAttribute("aria-label", `${locationInfo ? locationInfo.name : `장소 ${placeId}`} 사진 준비 중`);
       openingCard = card;
       locationDialog.showModal();
     });

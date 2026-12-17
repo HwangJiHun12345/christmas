@@ -71,9 +71,9 @@
             <p class="section-intro">따뜻한 마음과 반짝이는 순간이 함께하는 크리스마스에 초대합니다.</p>
 
             <div class="event-summary" aria-label="행사 기본 정보">
-              <p class="event-summary__item"><span>행사명</span><strong>미정</strong></p>
-              <p class="event-summary__item"><span>행사 날짜</span><strong>미정</strong></p>
-              <p class="event-summary__item"><span>행사 시간</span><strong>미정</strong></p>
+              <p class="event-summary__item"><span>행사명</span><strong>Christmas Event</strong></p>
+              <p class="event-summary__item"><span>행사 날짜</span><strong>2026년 12월 25일</strong></p>
+              <p class="event-summary__item"><span>행사 시간</span><strong>10:00 ~ 26:00</strong></p>
             </div>
 
             <div class="location-list" id="location-cards">
@@ -98,7 +98,7 @@
                 <button class="location-card" type="button" data-location-id="4" aria-haspopup="dialog" aria-controls="location-dialog">
                   <span class="location-card__image location-art location-art--4" aria-hidden="true"></span>
                   <span class="location-card__image-label">사진 준비 중</span>
-                  <span class="location-card__caption"><span><small>LOCATION 04</small><strong>장소 4</strong></span><span class="location-card__arrow" aria-hidden="true">＋</span></span>
+                  <span class="location-card__caption"><span><small>LOCATION 04</small><strong>크리스피크림도넛<br>롯데백화점 광주점</strong></span><span class="location-card__arrow" aria-hidden="true">＋</span></span>
                 </button>
                 <button class="location-card" type="button" data-location-id="5" aria-haspopup="dialog" aria-controls="location-dialog">
                   <span class="location-card__image location-art location-art--5" aria-hidden="true"></span>
@@ -109,13 +109,21 @@
               <dialog class="location-modal" id="location-dialog" aria-labelledby="location-dialog-title">
                 <article class="location-detail-card location-modal__card">
                   <div class="location-detail__image location-art location-art--1" data-location-dialog-image role="img" aria-label="장소 1 사진 준비 중">
-                    <span class="location-detail__image-label">장소 사진 준비 중</span>
+                    <span class="location-detail__image-label" data-location-dialog-image-label>장소 사진 준비 중</span>
                   </div>
                   <div class="location-detail__content location-modal__content">
                     <button class="location-modal__close" type="button" data-location-dialog-close aria-label="닫기">×</button>
                     <p class="section-eyebrow">CHRISTMAS EVENT GUIDE</p>
                     <h2 class="location-detail__title" id="location-dialog-title" data-location-dialog-title>장소 1</h2>
                     <p class="location-detail__description" data-location-dialog-description>장소 사진과 자세한 설명은 추후 추가할 예정입니다.</p>
+                    <dl class="location-modal__info" data-location-dialog-info hidden>
+                      <div><dt>주소</dt><dd data-location-dialog-address></dd></div>
+                      <div><dt>전화번호</dt><dd><a data-location-dialog-phone></a></dd></div>
+                      <div><dt>영업시간</dt><dd>운영 시간은 변경될 수 있으니 네이버 지도에서 확인해 주세요.</dd></div>
+                    </dl>
+                    <a class="location-detail__map" data-location-dialog-map href="#" target="_blank" rel="noopener noreferrer" hidden>
+                      네이버 지도에서 보기 <span aria-hidden="true">↗</span>
+                    </a>
                   </div>
                 </article>
               </dialog>
