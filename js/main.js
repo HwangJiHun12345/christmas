@@ -20,6 +20,52 @@ for (let index = 0; index < starCount; index += 1) {
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+const crossfadePanel = document.querySelector(".crossfade-panel");
+
+if (crossfadePanel && !reducedMotion.matches && window.matchMedia("(pointer: fine)").matches) {
+  const cursorTrail = crossfadePanel.querySelector(".crossfade-cursor-trail");
+  let lastPoint = null;
+  let trailSample = 0;
+
+  const addTrailParticle = (className, x, y) => {
+    const particle = document.createElement("span");
+    const duration = Math.random() * 220 + 520;
+
+    particle.className = className;
+    particle.style.left = `${x}px`;
+    particle.style.top = `${y}px`;
+    particle.style.setProperty("--trail-duration", `${duration.toFixed(0)}ms`);
+    particle.style.setProperty("--trail-drift-x", `${(Math.random() * 24 - 12).toFixed(1)}px`);
+    particle.style.setProperty("--trail-drift-y", `${(Math.random() * 24 - 12).toFixed(1)}px`);
+    particle.style.setProperty("--trail-turn", `${Math.random() * 100 - 50}deg`);
+    cursorTrail.append(particle);
+    window.setTimeout(() => particle.remove(), duration + 50);
+  };
+
+  crossfadePanel.addEventListener("pointermove", (event) => {
+    const bounds = crossfadePanel.getBoundingClientRect();
+    const x = event.clientX - bounds.left;
+    const y = event.clientY - bounds.top;
+
+    if (lastPoint && Math.hypot(x - lastPoint.x, y - lastPoint.y) < 12) {
+      return;
+    }
+
+    lastPoint = { x, y };
+    addTrailParticle("crossfade-cursor-trail__dot", x, y);
+
+    if (trailSample % 4 !== 3) {
+      addTrailParticle("crossfade-cursor-trail__sparkle", x, y);
+    }
+
+    trailSample += 1;
+  });
+
+  crossfadePanel.addEventListener("pointerleave", () => {
+    lastPoint = null;
+  });
+}
+
 const addSnowflakes = (container, count, minSize = 2, sizeRange = 3) => {
   if (!container) {
     return;

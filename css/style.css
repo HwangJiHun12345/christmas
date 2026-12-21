@@ -117,6 +117,49 @@ body.page-is-leaving {
   );
 }
 
+.crossfade-cursor-trail {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.crossfade-cursor-trail__dot,
+.crossfade-cursor-trail__sparkle {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+  animation: crossfade-cursor-trail-fade var(--trail-duration, 650ms) ease-out both;
+}
+
+.crossfade-cursor-trail__dot {
+  width: 0.32rem;
+  height: 0.32rem;
+  border-radius: 50%;
+  background: #f4d888;
+  box-shadow: 0 0 0.45rem rgb(244 216 136 / 65%);
+}
+
+.crossfade-cursor-trail__sparkle {
+  width: 0.87rem;
+  height: 0.87rem;
+  background: #ffe9a9;
+  clip-path: polygon(50% 0, 61% 38%, 100% 50%, 61% 62%, 50% 100%, 39% 62%, 0 50%, 39% 38%);
+  filter: drop-shadow(0 0 0.38rem rgb(255 220 131 / 95%));
+}
+
+@keyframes crossfade-cursor-trail-fade {
+  0% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--trail-drift-x)), calc(-50% + var(--trail-drift-y))) scale(0.12) rotate(var(--trail-turn));
+  }
+}
+
 .crossfade-ornament-layer {
   position: absolute;
   z-index: 3;
@@ -130,46 +173,67 @@ body.page-is-leaving {
 
 .crossfade-ornament-hotspot {
   position: absolute;
-  top: var(--y);
-  left: var(--x);
+  top: var(--top);
+  left: var(--left);
   z-index: 1;
   display: block;
   width: var(--w);
   aspect-ratio: var(--ratio);
   pointer-events: auto;
-  cursor: default;
-  transform: translate(-50%, -50%);
+  cursor: pointer;
+  transform: rotate(0deg);
+  transform-origin: var(--ox) var(--oy);
+  animation: crossfade-ornament-circle-orbit 36s linear infinite;
 }
 
-.crossfade-ornament-orbit {
+.crossfade-ornament-artwork {
   display: block;
   width: 100%;
   height: 100%;
   pointer-events: none;
-  transform: rotate(0deg);
-  transform-origin: var(--ox) var(--oy);
-  transition: transform 520ms cubic-bezier(0.2, 0.65, 0.3, 1);
 }
 
 .crossfade-ornament-hotspot:hover {
   z-index: 2;
 }
 
-.crossfade-ornament-hotspot:hover .crossfade-ornament-orbit {
-  transform: rotate(var(--turn));
+.crossfade-ornament-hotspot:focus-visible {
+  outline: 1px solid #c9ac65;
+  outline-offset: 0.35rem;
+  border-radius: 0.25rem;
 }
 
 .crossfade-ornament-hotspot img {
   display: block;
   width: 100%;
   height: 100%;
-  transform: scale(1);
+  scale: 1;
   transform-origin: center;
-  transition: transform 240ms cubic-bezier(0.2, 0.65, 0.3, 1);
+  animation: crossfade-ornament-counter-rotation 36s linear infinite;
+  transition: scale 240ms cubic-bezier(0.2, 0.65, 0.3, 1);
 }
 
 .crossfade-ornament-hotspot:hover img {
-  transform: scale(1.5);
+  scale: 1.5;
+}
+
+@keyframes crossfade-ornament-circle-orbit {
+  to { transform: rotate(1turn); }
+}
+
+@keyframes crossfade-ornament-counter-rotation {
+  to { transform: rotate(-1turn); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crossfade-ornament-hotspot {
+    animation: none;
+  }
+
+  .crossfade-ornament-hotspot img {
+    animation: none;
+    transition: none;
+  }
 }
 
 .crossfade-panel__content {
@@ -1763,13 +1827,20 @@ html {
 }
 
 .places-page.event-content {
-  width: min(calc(100% - 2rem), 82rem);
-  margin-right: auto;
-  margin-left: auto;
+  width: 100%;
+  margin-right: 0;
+  margin-left: 0;
   padding: clamp(2rem, 4vw, 4.5rem);
   background-color: #142b22;
   background-image: repeating-linear-gradient(135deg, #142b22 0 3.5rem, #183127 3.5rem 3.625rem);
   color: #eee8d8;
+}
+
+.places-gallery,
+.places-page-footer {
+  width: min(100%, 73rem);
+  margin-right: auto;
+  margin-left: auto;
 }
 
 .places-page::before {
@@ -1838,7 +1909,7 @@ html {
 }
 
 .places-page-header h1 {
-  margin: 0;
+  margin: calc(clamp(2.917rem, 6.6667vw, 5.208rem) + 2.25rem) 0 0;
   color: #eee8d8;
   font-family: "Playfair Display", Georgia, serif;
   font-size: clamp(2.5rem, 6vw, 5rem);
@@ -1944,6 +2015,26 @@ html {
   display: none;
 }
 
+@media (min-width: 761px) {
+  .places-gallery .location-grid {
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+  }
+
+  .places-gallery .location-card:first-child {
+    grid-area: 1 / 1 / span 2 / span 2;
+  }
+
+  .places-gallery .location-card:nth-child(2) { grid-area: 1 / 3; }
+  .places-gallery .location-card:nth-child(3) { grid-area: 2 / 3; }
+  .places-gallery .location-card:nth-child(4) { grid-area: 3 / 1; }
+  .places-gallery .location-card:nth-child(5) { grid-area: 3 / 2; }
+
+  .places-page .location-card:first-child .location-card__caption {
+    flex: 1;
+    align-content: end;
+  }
+}
+
 .places-page-footer {
   display: grid;
   justify-items: center;
@@ -2002,7 +2093,7 @@ html {
 
 @media (max-width: 760px) {
   .places-page.event-content {
-    width: min(calc(100% - 1.25rem), 42rem);
+    width: 100%;
     padding: 1.5rem 1rem;
   }
 
@@ -2045,8 +2136,13 @@ html {
 
 @media (min-width: 2560px) and (min-height: 1440px) {
   .places-page.event-content {
-    width: min(calc(100% - 12rem), 120rem);
+    width: 100%;
     padding: 5rem 6rem;
+  }
+
+  .places-gallery,
+  .places-page-footer {
+    width: min(100%, 108rem);
   }
 
   .places-page-header {
@@ -2071,6 +2167,7 @@ html {
   }
 
   .places-page-header h1 {
+    margin-top: 8.9167rem;
     font-size: 7rem;
   }
 
