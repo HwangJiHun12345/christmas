@@ -80,7 +80,8 @@ body.page-is-leaving {
 
 .christmas-card {
   isolation: isolate;
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: 1;
   display: grid;
   height: 100svh;
@@ -88,11 +89,12 @@ body.page-is-leaving {
   overflow: hidden;
   place-items: center;
   background: linear-gradient(180deg, #101735 0%, #172452 52%, #33376c 100%);
-  opacity: 1;
+  opacity: calc(1 - var(--scroll-crossfade-progress, 0));
 }
 
 .crossfade-panel {
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: 2;
   display: grid;
   height: 100svh;
@@ -101,27 +103,17 @@ body.page-is-leaving {
   align-items: center;
   background-color: #14251e;
   background-image: repeating-linear-gradient(135deg, #14251e 0 48px, #1b2d25 48px 50px);
-  opacity: 1;
-}
-
-.crossfade-panel::before {
-  position: absolute;
-  z-index: 3;
-  inset: 0;
-  background-color: #14251e;
-  background-image: repeating-linear-gradient(135deg, #14251e 0 48px, #1b2d25 48px 50px);
-  content: "";
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 1s ease;
-}
-
-.crossfade-panel.fade-transition-ready::before {
-  opacity: 1;
-}
-
-.crossfade-panel.fade-transition-ready.is-in-view::before {
-  opacity: 0;
+  opacity: calc(var(--scroll-crossfade-progress, 1) * (1 - var(--event-crossfade-progress, 0)));
+  background-color: color-mix(
+    in srgb,
+    #33376c calc((1 - var(--scroll-crossfade-progress, 1)) * 100%),
+    #14251e calc(var(--scroll-crossfade-progress, 1) * 100%)
+  );
+  background-image: repeating-linear-gradient(
+    135deg,
+    color-mix(in srgb, #33376c calc((1 - var(--scroll-crossfade-progress, 1)) * 100%), #14251e calc(var(--scroll-crossfade-progress, 1) * 100%)) 0 48px,
+    color-mix(in srgb, #33376c calc((1 - var(--scroll-crossfade-progress, 1)) * 100%), #1b2d25 calc(var(--scroll-crossfade-progress, 1) * 100%)) 48px 50px
+  );
 }
 
 .crossfade-panel__content {
@@ -473,10 +465,12 @@ html {
 
 .event-content {
   position: relative;
+  z-index: 3;
   isolation: isolate;
   overflow: hidden;
   background: #fff8e7;
   color: #23334d;
+  opacity: var(--event-crossfade-progress, 1);
 }
 
 .event-content::before {

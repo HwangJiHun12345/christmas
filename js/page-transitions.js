@@ -69,16 +69,30 @@ document.addEventListener("click", (event) => {
 });
 
 if (!prefersReducedMotion.matches && "IntersectionObserver" in window) {
-  const secondPage = document.querySelector(".crossfade-panel");
+  const crossfadeStage = document.querySelector(".crossfade-stage");
+  const christmasCard = crossfadeStage?.querySelector(".christmas-card");
+  const crossfadePanel = crossfadeStage?.querySelector(".crossfade-panel");
+  const eventContent = document.querySelector(".event-content");
 
-  if (secondPage) {
-    secondPage.classList.add("fade-transition-ready");
+  if (crossfadeStage && christmasCard && crossfadePanel && eventContent) {
+    const updateScrollCrossfade = () => {
+      const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+      const panelTop = crossfadePanel.getBoundingClientRect().top;
+      const eventContentTop = eventContent.getBoundingClientRect().top;
+      const holdDistance = viewportHeight * 0.12;
+      const transitionDistance = viewportHeight - holdDistance;
+      const getProgress = (top) => Math.min(1, Math.max(0, (viewportHeight - top - holdDistance) / transitionDistance));
+      const progress = getProgress(panelTop);
+      const eventProgress = getProgress(eventContentTop);
 
-    const pageTransitionObserver = new IntersectionObserver(([entry]) => {
-      secondPage.classList.toggle("is-in-view", entry.isIntersecting);
-    }, { rootMargin: "-12% 0px -12% 0px", threshold: 0.08 });
+      crossfadeStage.style.setProperty("--scroll-crossfade-progress", progress.toFixed(3));
+      crossfadeStage.style.setProperty("--event-crossfade-progress", eventProgress.toFixed(3));
+      eventContent.style.setProperty("--event-crossfade-progress", eventProgress.toFixed(3));
+    };
 
-    pageTransitionObserver.observe(secondPage.querySelector(".crossfade-panel__content") || secondPage);
+    updateScrollCrossfade();
+    window.addEventListener("scroll", updateScrollCrossfade, { passive: true });
+    window.addEventListener("resize", updateScrollCrossfade);
   }
 
   const sectionFadeTargets = document.querySelectorAll([
