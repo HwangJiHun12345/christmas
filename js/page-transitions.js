@@ -79,11 +79,9 @@ if (!prefersReducedMotion.matches && "IntersectionObserver" in window) {
       const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
       const panelTop = crossfadePanel.getBoundingClientRect().top;
       const eventContentTop = eventContent.getBoundingClientRect().top;
-      const holdDistance = viewportHeight * 0.12;
-      const transitionDistance = viewportHeight - holdDistance;
-      const getProgress = (top) => Math.min(1, Math.max(0, (viewportHeight - top - holdDistance) / transitionDistance));
-      const progress = getProgress(panelTop);
-      const eventProgress = getProgress(eventContentTop);
+      const getProgress = (top, holdDistance) => Math.min(1, Math.max(0, (viewportHeight - top - holdDistance) / (viewportHeight - holdDistance)));
+      const progress = getProgress(panelTop, viewportHeight * 0.48);
+      const eventProgress = getProgress(eventContentTop, viewportHeight * 0.8);
 
       crossfadeStage.style.setProperty("--scroll-crossfade-progress", progress.toFixed(3));
       crossfadeStage.style.setProperty("--event-crossfade-progress", eventProgress.toFixed(3));

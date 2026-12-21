@@ -33,6 +33,7 @@ body.page-is-leaving {
 
 .crossfade-stage {
   position: relative;
+  min-height: 300svh;
 }
 
 .scroll-reveal {
@@ -234,6 +235,21 @@ body.page-is-leaving {
   z-index: 0;
 }
 
+.shooting-star {
+  position: absolute;
+  top: var(--shooting-y);
+  left: var(--shooting-x);
+  width: var(--shooting-length);
+  height: 1px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, transparent, rgb(255 247 220 / 62%) 45%, #fff6d9);
+  box-shadow: 0 0 4px 1px rgb(245 216 154 / 42%);
+  opacity: 0;
+  transform: rotate(42deg);
+  transform-origin: right center;
+  animation: shooting-star-fall var(--shooting-duration) ease-out var(--shooting-delay) infinite;
+}
+
 .star {
   position: absolute;
   left: var(--x);
@@ -354,18 +370,20 @@ h1 em {
 }
 
 .greeting-rule i {
-  width: 0.42rem;
-  aspect-ratio: 1;
-  border: 1px solid var(--gold);
-  transform: rotate(45deg);
+  color: var(--gold);
+  font-size: 0.7rem;
+  font-style: normal;
+  line-height: 1;
 }
 
 .message {
   margin: 0;
-  color: rgb(239 235 247 / 78%);
-  font-size: clamp(0.9rem, 1.7vw, 1.05rem);
-  font-weight: 400;
-  letter-spacing: 0.035em;
+  color: #f4dcae;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(0.7rem, 1.4vw, 0.91rem);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0.02em;
   line-height: 1.85;
 }
 
@@ -407,6 +425,13 @@ h1 em {
   0% { transform: translate3d(var(--drift-start), -8vh, 0); }
   50% { transform: translate3d(var(--drift-mid), 50vh, 0); }
   100% { transform: translate3d(var(--drift-end), 108vh, 0); }
+}
+
+@keyframes shooting-star-fall {
+  0%, 74% { opacity: 0; transform: translate3d(0, 0, 0) rotate(42deg); }
+  77% { opacity: 0.9; }
+  87% { opacity: 0; transform: translate3d(8rem, 6rem, 0) rotate(42deg); }
+  100% { opacity: 0; transform: translate3d(8rem, 6rem, 0) rotate(42deg); }
 }
 
 @keyframes arrive {
@@ -465,6 +490,7 @@ html {
 
 .event-content {
   position: relative;
+  margin-top: -100svh;
   z-index: 3;
   isolation: isolate;
   overflow: hidden;
@@ -1368,6 +1394,10 @@ html {
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .shooting-star {
+    display: none;
   }
 
 }

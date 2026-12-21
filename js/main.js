@@ -45,6 +45,21 @@ if (!reducedMotion.matches) {
   const snowfallCount = isSmallScreen ? 32 : 56;
 
   addSnowflakes(document.querySelector(".snowfall"), snowfallCount);
+
+  const shootingStarCount = isSmallScreen ? 3 : 5;
+
+  for (let index = 0; index < shootingStarCount; index += 1) {
+    const shootingStar = document.createElement("span");
+    const duration = Math.random() * 10 + 16;
+
+    shootingStar.className = "shooting-star";
+    shootingStar.style.setProperty("--shooting-x", `${Math.random() * 70 + 12}%`);
+    shootingStar.style.setProperty("--shooting-y", `${Math.random() * 38 + 6}%`);
+    shootingStar.style.setProperty("--shooting-length", `${Math.random() * 36 + 36}px`);
+    shootingStar.style.setProperty("--shooting-duration", `${duration.toFixed(1)}s`);
+    shootingStar.style.setProperty("--shooting-delay", `${(-Math.random() * duration).toFixed(1)}s`);
+    starfield.append(shootingStar);
+  }
 }
 
 if (!reducedMotion.matches && window.matchMedia("(pointer: fine)").matches) {
