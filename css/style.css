@@ -1831,7 +1831,7 @@ html {
   min-height: 100svh;
   margin-right: 0;
   margin-left: 0;
-  padding: clamp(2rem, 4vw, 4.5rem);
+  padding: 0 0 clamp(2rem, 4vw, 4.5rem);
   background-color: #142b22;
   background-image: repeating-linear-gradient(135deg, #142b22 0 3.5rem, #183127 3.5rem 3.625rem);
   color: #eee8d8;
@@ -1876,6 +1876,7 @@ html {
 .places-page-header {
   max-width: 64rem;
   margin: 0 auto clamp(2.5rem, 5vw, 5rem);
+  padding: clamp(2rem, 4vw, 4.5rem) var(--page-gutter) 0;
   text-align: center;
 }
 
@@ -1885,6 +1886,18 @@ html {
   font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.25em;
+}
+
+.places-page-kicker::after {
+  display: block;
+  width: min(144vw, 68rem);
+  height: 4px;
+  position: relative;
+  left: 50%;
+  margin: 0.8rem 0 0;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, #c9ac65, transparent);
+  content: "";
 }
 
 .places-countdown {
@@ -1934,6 +1947,27 @@ html {
   line-height: 1.08;
 }
 
+.places-page-header h1::after {
+  display: block;
+  width: min(156vw, 84rem);
+  height: 4px;
+  position: relative;
+  left: 50%;
+  margin: 1rem 0 0;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, #c9ac65, transparent);
+  content: "";
+}
+
+.places-heading-ornament {
+  display: block;
+  margin: 0.65rem auto 1.1rem;
+  color: #e1bd6b;
+  font-size: 1.35rem;
+  line-height: 1;
+  text-shadow: 0 0 0.75rem rgb(225 189 107 / 45%);
+}
+
 .places-page-description {
   margin: 0.85rem 0 0;
   color: rgb(238 232 216 / 78%);
@@ -1956,6 +1990,7 @@ html {
 
 .places-page .location-card,
 .places-page .location-card:first-child {
+  position: relative;
   display: flex;
   min-height: 0;
   grid-column: auto;
@@ -1967,6 +2002,16 @@ html {
   background: #192e25;
   box-shadow: 0 0.75rem 1.8rem rgb(0 0 0 / 20%);
   color: #eee8d8;
+}
+
+.places-page .location-card::before {
+  position: absolute;
+  z-index: 2;
+  inset: 0.45rem;
+  border: 4px solid rgb(201 172 101 / 52%);
+  border-radius: 0.4rem;
+  content: "";
+  pointer-events: none;
 }
 
 .places-page .location-card__image {
