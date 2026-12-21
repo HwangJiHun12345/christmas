@@ -43,10 +43,8 @@ const addSnowflakes = (container, count, minSize = 2, sizeRange = 3) => {
 if (!reducedMotion.matches) {
   const isSmallScreen = window.matchMedia("(max-width: 600px)").matches;
   const snowfallCount = isSmallScreen ? 32 : 56;
-  const crossfadeSnowfallCount = isSmallScreen ? 64 : 112;
 
   addSnowflakes(document.querySelector(".snowfall"), snowfallCount);
-  addSnowflakes(document.querySelector(".crossfade-snowfall"), crossfadeSnowfallCount, 2.4, 3.8);
 }
 
 if (!reducedMotion.matches && window.matchMedia("(pointer: fine)").matches) {

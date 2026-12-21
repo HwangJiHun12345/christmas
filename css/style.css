@@ -50,12 +50,11 @@ body {
   height: 100svh;
   margin-top: -100svh;
   overflow: hidden;
-  place-items: center;
-  background-color: #681C28;
+  align-items: center;
+  background-color: #725057;
   background-image:
-    radial-gradient(ellipse at 50% 34%, rgb(181 72 87 / 18%), transparent 58%),
-    linear-gradient(112deg, rgb(255 235 226 / 4%) 0%, transparent 34%, rgb(24 0 8 / 10%) 68%, rgb(255 225 220 / 3%) 100%),
-    repeating-linear-gradient(90deg, rgb(255 242 235 / 1.4%) 0 1px, transparent 1px 3px);
+    radial-gradient(ellipse at 70% 40%, rgb(233 210 157 / 8%), transparent 55%),
+    linear-gradient(135deg, #805960 0%, #725057 58%, #60434b 100%);
   opacity: calc(var(--crossfade-progress, 0) * (1 - var(--page-three-progress, 0)));
 }
 
@@ -63,99 +62,96 @@ body {
   position: absolute;
   z-index: 0;
   inset: 0;
-  background: radial-gradient(ellipse at center, transparent 60%, rgb(24 4 10 / 24%) 100%);
+  background: repeating-linear-gradient(135deg, transparent 0 48px, rgb(239 220 174 / 4%) 48px 50px);
   content: "";
   pointer-events: none;
 }
 
-.crossfade-snowfall {
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.crossfade-ribbon,
-.crossfade-leaf {
+.poster-watermark {
   position: absolute;
   z-index: 0;
-  left: 50%;
-  display: block;
-  width: min(100%, 80rem);
-  height: auto;
+  right: -0.035em;
+  bottom: -0.2em;
+  color: rgb(241 219 166 / 7%);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(20rem, 45vw, 45rem);
+  font-weight: 600;
+  letter-spacing: -0.08em;
+  line-height: 0.8;
   pointer-events: none;
-  transform: translateX(-50%);
-}
-
-.crossfade-ribbon {
-  top: 0;
-  filter: saturate(0.84) contrast(0.94) brightness(1.02) drop-shadow(0 10px 12px rgb(16 8 12 / 42%));
-}
-
-.ribbon-lamp-glow {
-  position: absolute;
-  z-index: 1;
-  top: min(11vw, 8.8rem);
-  left: calc((100% - min(100%, 80rem)) / 2 + min(87%, 69.6rem));
-  width: clamp(3.5rem, 10vw, 7rem);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgb(255 235 185 / 78%) 0%, rgb(255 187 82 / 55%) 28%, rgb(255 166 48 / 22%) 54%, transparent 72%);
-  filter: blur(9px);
-  mix-blend-mode: screen;
-  pointer-events: none;
-  transform: translate(-50%, -50%);
-  animation: ribbon-lamp-glow 2.8s ease-in-out infinite;
-}
-
-.crossfade-leaf {
-  right: 0;
-  left: 0;
-  bottom: 0;
-  width: 100%;
-  transform: none;
-  filter: saturate(0.78) hue-rotate(8deg) contrast(0.94) brightness(1.03) drop-shadow(0 -8px 12px rgb(16 8 12 / 42%));
 }
 
 .crossfade-panel__content {
   position: relative;
   z-index: 2;
-  width: min(100% - 2 * var(--page-gutter), 54rem);
-  text-align: center;
+  display: grid;
+  width: min(100% - 2 * var(--page-gutter), 76rem);
+  grid-template-columns: minmax(0, 1.1fr) minmax(20rem, 0.9fr);
+  align-items: center;
+  gap: clamp(3rem, 7vw, 8rem);
+  margin: 0 auto;
+  padding: clamp(2rem, 5vw, 5rem) 0;
 }
 
 .crossfade-eyebrow {
-  margin: 0 0 1.4rem;
-  color: #f5d89a;
-  font-size: 0.68rem;
+  margin: 0 0 1.5rem;
+  color: #e8cf91;
+  font-size: 0.7rem;
   font-weight: 500;
-  letter-spacing: 0.28em;
+  letter-spacing: 0.32em;
 }
 
 .crossfade-panel h2 {
   margin: 0;
-  color: #fff8e7;
+  color: #f3dfa5;
   font-family: "Playfair Display", Georgia, serif;
-  font-size: clamp(2.5rem, 7vw, 5.5rem);
-  font-weight: 500;
-  letter-spacing: -0.045em;
-  line-height: 1.2;
+  font-size: clamp(3.2rem, 7.2vw, 6.8rem);
+  font-weight: 600;
+  letter-spacing: -0.055em;
+  line-height: 1.06;
+  background-image: linear-gradient(
+    112deg,
+    #d7bd7b 0%,
+    #fff4c8 17%,
+    #c5a45f 34%,
+    #fff7d7 50%,
+    #c6a45e 68%,
+    #f6e5ad 84%,
+    #b9944d 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.crossfade-panel h2 em {
+  color: #f6e5ad;
+  font-style: normal;
 }
 
 .crossfade-copy {
-  margin: 1.4rem 0 0;
-  color: #f5e5e3;
-  font-size: clamp(0.9rem, 2vw, 1.05rem);
-  letter-spacing: 0.04em;
+  margin: 1.7rem 0 0;
+  color: rgb(250 242 222 / 88%);
+  font-size: clamp(0.95rem, 1.6vw, 1.1rem);
+  letter-spacing: 0.02em;
 }
 
 .crossfade-cue {
-  display: block;
-  margin-top: 1rem;
-  color: #f5d89a;
-  font-size: 2rem;
-  line-height: 1;
+  display: grid;
+  width: 2.6rem;
+  height: 2.6rem;
+  place-items: center;
+  margin-top: 2.2rem;
+  border: 1px solid rgb(224 199 132 / 74%);
+  border-radius: 50%;
+}
+
+.crossfade-cue span {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-right: 1px solid #f1d99a;
+  border-bottom: 1px solid #f1d99a;
+  transform: translateY(-0.15rem) rotate(45deg);
 }
 
 .sky,
@@ -384,16 +380,6 @@ h1 em {
   50% { text-shadow: 0 2px 38px rgb(209 209 255 / 25%), 0 0 30px rgb(245 216 154 / 38%); }
 }
 
-@keyframes countdown-sparkle {
-  0%, 100% { opacity: 0.55; transform: scale(0.85) rotate(-8deg); }
-  50% { opacity: 1; transform: scale(1.15) rotate(8deg); }
-}
-
-@keyframes ribbon-lamp-glow {
-  0%, 100% { opacity: 0.55; transform: translate(-50%, -50%) scale(0.82); }
-  50% { opacity: 1; transform: translate(-50%, -50%) scale(1.12); }
-}
-
 @keyframes snow-fall {
   0% { transform: translate3d(var(--drift-start), -8vh, 0); }
   50% { transform: translate3d(var(--drift-mid), 50vh, 0); }
@@ -515,10 +501,6 @@ html {
   font-size: 0.68rem;
   font-weight: 500;
   letter-spacing: 0.24em;
-}
-
-.section-eyebrow--light {
-  color: #eed394;
 }
 
 .section-heading {
@@ -770,113 +752,69 @@ html {
 .countdown-panel {
   position: relative;
   isolation: isolate;
-  overflow: hidden;
-  margin: clamp(2.5rem, 5vw, 4rem) auto 0;
-  padding: clamp(1.75rem, 4vw, 3rem);
-  border: 3px solid transparent;
-  border-radius: 1.2rem;
-  background:
-    radial-gradient(ellipse at 50% 0%, rgb(212 175 55 / 14%), transparent 58%) padding-box,
-    linear-gradient(145deg, #173e34, #102b2b) padding-box,
-    linear-gradient(135deg, #806638 0%, #a88b53 18%, #71582e 36%, #b49b68 54%, #806633 72%, #aa8b50 88%, #6b5229 100%) border-box;
-  box-shadow: 0 0 22px rgb(131 101 49 / 18%), inset 0 1px 0 rgb(255 248 231 / 18%);
+  width: 100%;
+  padding: clamp(1.5rem, 3vw, 2.4rem);
+  border-left: 1px solid rgb(228 203 139 / 72%);
+  background: transparent;
   color: #fff8e7;
   text-align: center;
 }
 
-.countdown-panel::before {
-  position: absolute;
-  z-index: 0;
-  inset: 0.45rem;
-  border: 1px solid rgb(165 135 77 / 38%);
-  border-radius: 0.9rem;
-  content: "";
-  pointer-events: none;
-}
-
-.countdown-panel::after {
-  position: absolute;
-  z-index: 2;
-  top: 0.75rem;
-  right: 1rem;
-  color: #f5d89a;
-  content: "✦";
-  font-size: 0.82rem;
-  text-shadow: 0 0 10px rgb(245 216 154 / 70%);
-  animation: countdown-sparkle 3.2s ease-in-out infinite;
-  pointer-events: none;
-}
-
-.countdown-inner {
-  position: relative;
-  z-index: 1;
-}
-
-.crossfade-panel .countdown-panel {
-  margin-top: clamp(1.5rem, 3vh, 2rem);
-  padding: clamp(1.1rem, 2vw, 1.5rem);
-}
-
-.crossfade-panel .countdown-inner .section-heading {
-  font-size: clamp(1.45rem, 3vw, 2.1rem);
-}
-
-.crossfade-panel .countdown {
-  margin-top: 1.2rem;
-}
-
-.crossfade-panel .countdown-unit {
-  min-height: clamp(4.5rem, 9vh, 6rem);
-}
-
-.crossfade-panel .countdown-unit span {
-  font-size: clamp(1.55rem, 4vw, 2.4rem);
-}
-
-.crossfade-panel .countdown-note {
-  margin-top: 0.8rem;
-  font-size: 0.35rem;
+.countdown-eyebrow {
+  margin: 0 0 0.65rem;
+  color: #e7cd8b;
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
 }
 
 .countdown-inner .section-heading {
-  color: #fff8e7;
+  color: #f4e8c9;
+  font-size: clamp(1.55rem, 2.6vw, 2rem);
 }
 
 .countdown {
   display: grid;
-  width: min(100%, 42rem);
+  width: 100%;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(0.6rem, 3vw, 1.6rem);
-  margin: 2.5rem auto 0;
+  gap: 0;
+  margin: 1.2rem auto 0;
 }
 
 .countdown-unit {
   display: grid;
-  min-height: 7.5rem;
+  min-height: 6rem;
   align-content: center;
-  gap: 0.45rem;
-  border: 1px solid rgb(245 216 154 / 22%);
-  border-radius: 0.9rem;
-  background: rgb(255 255 255 / 5%);
+  gap: 0.35rem;
+  border-right: 1px solid rgb(224 199 132 / 46%);
+  background: transparent;
+}
+
+.countdown-unit:last-child {
+  border-right: 0;
 }
 
 .countdown-unit span {
-  color: #f5d89a;
+  color: #f1d99a;
   font-family: "Playfair Display", Georgia, serif;
-  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-size: clamp(1.75rem, 3.2vw, 2.6rem);
   font-variant-numeric: tabular-nums;
   line-height: 1;
+  background-image: linear-gradient(110deg, #d3b36a 0%, #fff1bd 24%, #b9944d 49%, #ffefb0 72%, #d7b86f 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .countdown-unit small {
-  color: rgb(255 248 231 / 70%);
+  color: rgb(246 235 207 / 84%);
   font-size: 0.78rem;
 }
 
 .countdown-note {
-  margin: 1.35rem 0 0;
-  color: rgb(255 248 231 / 68%);
-  font-size: 0.82rem;
+  margin: 1rem 0 0;
+  color: rgb(246 235 207 / 84%);
+  font-size: 0.72rem;
   line-height: 1.7;
 }
 
@@ -1222,6 +1160,33 @@ html {
 }
 
 @media (max-width: 760px) {
+  .crossfade-panel__content {
+    width: min(100% - 2 * var(--page-gutter), 38rem);
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.25rem, 3vh, 2rem);
+    padding: clamp(1.75rem, 5vw, 2.5rem) 0;
+  }
+
+  .crossfade-intro {
+    text-align: center;
+  }
+
+  .crossfade-panel h2 {
+    font-size: clamp(2.8rem, 8vw, 4.2rem);
+  }
+
+  .crossfade-cue {
+    margin: 1.25rem auto 0;
+  }
+
+  .countdown-panel {
+    width: min(100%, 32rem);
+    justify-self: center;
+    padding: 1.5rem 0 0;
+    border-top: 1px solid rgb(255 248 231 / 38%);
+    border-left: 0;
+  }
+
   .event-summary {
     width: 100%;
   }
@@ -1263,6 +1228,51 @@ html {
 }
 
 @media (max-width: 520px) {
+  .crossfade-panel__content {
+    gap: 1rem;
+    padding: 1.5rem 0;
+  }
+
+  .crossfade-eyebrow {
+    margin-bottom: 0.8rem;
+    font-size: 0.55rem;
+  }
+
+  .crossfade-panel h2 {
+    font-size: clamp(2.2rem, 10vw, 3.2rem);
+  }
+
+  .crossfade-copy {
+    margin-top: 1.1rem;
+    font-size: 0.9rem;
+  }
+
+  .crossfade-cue {
+    width: 2.2rem;
+    height: 2.2rem;
+    margin-top: 0.9rem;
+  }
+
+  .countdown-eyebrow {
+    font-size: 0.55rem;
+  }
+
+  .countdown-unit {
+    min-height: 4.5rem;
+  }
+
+  .countdown-unit span {
+    font-size: 1.65rem;
+  }
+
+  .countdown-unit small {
+    font-size: 0.68rem;
+  }
+
+  .countdown-note {
+    font-size: 0.65rem;
+  }
+
   .event-summary {
     flex-direction: column;
     align-items: stretch;
@@ -1306,11 +1316,7 @@ html {
   }
 
   .countdown-panel {
-    padding: 1.5rem 1rem;
-  }
-
-  .countdown-unit {
-    min-height: 6rem;
+    padding: 1.35rem 0 0;
   }
 
   .countdown-unit small {
@@ -1349,6 +1355,10 @@ html {
   }
 
   .crossfade-panel {
-    display: none;
+    position: relative;
+    top: auto;
+    height: 100svh;
+    margin-top: 0;
+    opacity: 1;
   }
 }
