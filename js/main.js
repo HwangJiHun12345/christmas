@@ -1,9 +1,11 @@
 const starfield = document.querySelector(".starfield");
-const starCount = window.matchMedia("(max-width: 600px)").matches ? 46 : 84;
+const isSmallScreen = window.matchMedia("(max-width: 600px)").matches;
+const isUhdScreen = window.matchMedia("(min-width: 2560px) and (min-height: 1440px)").matches;
+const starCount = isSmallScreen ? 46 : isUhdScreen ? 336 : 84;
 
 for (let index = 0; index < starCount; index += 1) {
   const star = document.createElement("span");
-  const size = Math.random() * 2.2 + 0.8;
+  const size = (Math.random() * 2.2 + 0.8) * (isUhdScreen ? 1.35 : 1);
   const isCross = index % 13 === 0;
 
   star.className = isCross ? "star star--cross" : "star";
@@ -41,12 +43,11 @@ const addSnowflakes = (container, count, minSize = 2, sizeRange = 3) => {
 };
 
 if (!reducedMotion.matches) {
-  const isSmallScreen = window.matchMedia("(max-width: 600px)").matches;
-  const snowfallCount = isSmallScreen ? 32 : 56;
+  const snowfallCount = isSmallScreen ? 32 : isUhdScreen ? 224 : 56;
 
-  addSnowflakes(document.querySelector(".snowfall"), snowfallCount);
+  addSnowflakes(document.querySelector(".snowfall"), snowfallCount, isUhdScreen ? 3 : 2, isUhdScreen ? 4 : 3);
 
-  const shootingStarCount = isSmallScreen ? 3 : 5;
+  const shootingStarCount = isSmallScreen ? 3 : isUhdScreen ? 8 : 5;
 
   for (let index = 0; index < shootingStarCount; index += 1) {
     const shootingStar = document.createElement("span");
@@ -55,7 +56,9 @@ if (!reducedMotion.matches) {
     shootingStar.className = "shooting-star";
     shootingStar.style.setProperty("--shooting-x", `${Math.random() * 70 + 12}%`);
     shootingStar.style.setProperty("--shooting-y", `${Math.random() * 38 + 6}%`);
-    shootingStar.style.setProperty("--shooting-length", `${Math.random() * 36 + 36}px`);
+    const shootingStarScale = isUhdScreen ? 1.5 : 1;
+
+    shootingStar.style.setProperty("--shooting-length", `${(Math.random() * 36 + 36) * shootingStarScale}px`);
     shootingStar.style.setProperty("--shooting-duration", `${duration.toFixed(1)}s`);
     shootingStar.style.setProperty("--shooting-delay", `${(-Math.random() * duration).toFixed(1)}s`);
     starfield.append(shootingStar);
