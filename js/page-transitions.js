@@ -86,6 +86,7 @@ if (!prefersReducedMotion.matches && "IntersectionObserver" in window) {
       crossfadeStage.style.setProperty("--scroll-crossfade-progress", progress.toFixed(3));
       crossfadeStage.style.setProperty("--event-crossfade-progress", eventProgress.toFixed(3));
       eventContent.style.setProperty("--event-crossfade-progress", eventProgress.toFixed(3));
+      eventContent.style.pointerEvents = eventProgress >= 1 ? "" : "none";
     };
 
     updateScrollCrossfade();
