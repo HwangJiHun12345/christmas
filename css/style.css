@@ -25,37 +25,32 @@ body {
 
 .crossfade-stage {
   position: relative;
-  height: 290svh;
 }
 
 .christmas-card {
   isolation: isolate;
-  position: sticky;
+  position: relative;
   z-index: 1;
-  top: 0;
   display: grid;
   height: 100svh;
   min-height: 100svh;
   overflow: hidden;
   place-items: center;
   background: linear-gradient(180deg, #101735 0%, #172452 52%, #33376c 100%);
-  opacity: calc(1 - var(--crossfade-progress, 0));
+  opacity: 1;
 }
 
 .crossfade-panel {
-  position: sticky;
+  position: relative;
   z-index: 2;
-  top: 0;
   display: grid;
   height: 100svh;
-  margin-top: -100svh;
+  margin-top: 0;
   overflow: hidden;
   align-items: center;
-  background-color: #725057;
-  background-image:
-    radial-gradient(ellipse at 70% 40%, rgb(233 210 157 / 8%), transparent 55%),
-    linear-gradient(135deg, #805960 0%, #725057 58%, #60434b 100%);
-  opacity: calc(var(--crossfade-progress, 0) * (1 - var(--page-three-progress, 0)));
+  background-color: #5d3d44;
+  background-image: linear-gradient(135deg, #714950 0%, #624149 58%, #50363e 100%);
+  opacity: 1;
 }
 
 .crossfade-panel::before {
@@ -72,7 +67,7 @@ body {
   z-index: 0;
   right: -0.035em;
   bottom: -0.2em;
-  color: rgb(241 219 166 / 7%);
+  color: rgb(241 219 166 / 5%);
   font-family: "Playfair Display", Georgia, serif;
   font-size: clamp(20rem, 45vw, 45rem);
   font-weight: 600;
@@ -261,7 +256,6 @@ body {
   width: min(100% - 2 * var(--page-gutter), 54rem);
   margin-top: -1.5rem;
   text-align: center;
-  translate: 0 var(--greeting-scroll-offset, 0px);
   animation: arrive 1.4s both;
 }
 
@@ -426,15 +420,6 @@ html {
   overflow: hidden;
   background: #fff8e7;
   color: #23334d;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .event-content {
-    z-index: 3;
-    margin-top: -100svh;
-    padding-top: 100svh;
-    opacity: var(--page-three-progress, 1);
-  }
 }
 
 .event-content::before {
@@ -1344,21 +1329,4 @@ html {
     transition-duration: 0.01ms !important;
   }
 
-  .crossfade-stage {
-    height: auto;
-  }
-
-  .christmas-card {
-    position: relative;
-    height: auto;
-    opacity: 1;
-  }
-
-  .crossfade-panel {
-    position: relative;
-    top: auto;
-    height: 100svh;
-    margin-top: 0;
-    opacity: 1;
-  }
 }

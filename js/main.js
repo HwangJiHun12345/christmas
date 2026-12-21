@@ -71,45 +71,6 @@ if (!reducedMotion.matches && window.matchMedia("(pointer: fine)").matches) {
   });
 }
 
-const crossfadeStage = document.querySelector("[data-crossfade-stage]");
-
-if (crossfadeStage && !reducedMotion.matches) {
-  const greeting = crossfadeStage.querySelector(".greeting");
-  let crossfadeFrame = 0;
-
-  const updateCrossfade = () => {
-    const stageTop = crossfadeStage.getBoundingClientRect().top;
-    const viewportHeight = crossfadeStage.querySelector(".christmas-card").offsetHeight;
-    const transitionDistance = viewportHeight * 0.9;
-    const scrollOffset = Math.max(-stageTop, 0);
-    const progress = transitionDistance > 0
-      ? Math.min(Math.max(scrollOffset / transitionDistance, 0), 1)
-      : 1;
-    const pageThreeTransitionStart = Math.max(crossfadeStage.offsetHeight - viewportHeight, 0);
-    const pageThreeProgress = Math.min(
-      Math.max((scrollOffset - pageThreeTransitionStart) / viewportHeight, 0),
-      1
-    );
-
-    crossfadeStage.style.setProperty("--crossfade-progress", progress.toFixed(3));
-    document.documentElement.style.setProperty("--page-three-progress", pageThreeProgress.toFixed(3));
-    greeting.style.setProperty("--greeting-scroll-offset", `${(-64 * progress).toFixed(1)}px`);
-    crossfadeFrame = 0;
-  };
-
-  const scheduleCrossfade = () => {
-    if (crossfadeFrame) {
-      return;
-    }
-
-    crossfadeFrame = window.requestAnimationFrame(updateCrossfade);
-  };
-
-  updateCrossfade();
-  window.addEventListener("scroll", scheduleCrossfade, { passive: true });
-  window.addEventListener("resize", scheduleCrossfade);
-}
-
 const countdown = document.querySelector("[data-countdown-target]");
 
 if (countdown) {
