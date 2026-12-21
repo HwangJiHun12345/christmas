@@ -1,4 +1,20 @@
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const pageTransitionKey = "christmas-guide-page-transition-destination";
+const pendingDestination = sessionStorage.getItem(pageTransitionKey);
+
+if (pendingDestination) {
+  sessionStorage.removeItem(pageTransitionKey);
+  const destination = new URL(pendingDestination, window.location.href);
+
+  if (
+    !prefersReducedMotion.matches
+    && destination.origin === window.location.origin
+    && destination.pathname === window.location.pathname
+    && destination.search === window.location.search
+  ) {
+    document.body.classList.add("page-is-entering");
+  }
+}
 
 document.addEventListener("click", (event) => {
   if (
@@ -45,6 +61,7 @@ document.addEventListener("click", (event) => {
     return;
   }
 
+  sessionStorage.setItem(pageTransitionKey, destination.href);
   document.body.classList.add("page-is-leaving");
   window.setTimeout(() => {
     window.location.assign(destination.href);

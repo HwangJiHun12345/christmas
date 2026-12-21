@@ -21,6 +21,9 @@ body {
   background: #0c1434;
   color: #fffaf0;
   font-family: "DM Sans", sans-serif;
+}
+
+body.page-is-entering {
   animation: page-fade-in 300ms ease-out both;
 }
 
