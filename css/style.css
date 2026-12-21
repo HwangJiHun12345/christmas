@@ -48,32 +48,9 @@ body {
   margin-top: 0;
   overflow: hidden;
   align-items: center;
-  background-color: #5d3d44;
-  background-image: linear-gradient(135deg, #714950 0%, #624149 58%, #50363e 100%);
+  background-color: #14251e;
+  background-image: repeating-linear-gradient(135deg, #14251e 0 48px, #1b2d25 48px 50px);
   opacity: 1;
-}
-
-.crossfade-panel::before {
-  position: absolute;
-  z-index: 0;
-  inset: 0;
-  background: repeating-linear-gradient(135deg, transparent 0 48px, rgb(239 220 174 / 4%) 48px 50px);
-  content: "";
-  pointer-events: none;
-}
-
-.poster-watermark {
-  position: absolute;
-  z-index: 0;
-  right: -0.035em;
-  bottom: -0.2em;
-  color: rgb(241 219 166 / 5%);
-  font-family: "Playfair Display", Georgia, serif;
-  font-size: clamp(20rem, 45vw, 45rem);
-  font-weight: 600;
-  letter-spacing: -0.08em;
-  line-height: 0.8;
-  pointer-events: none;
 }
 
 .crossfade-panel__content {
@@ -90,7 +67,7 @@ body {
 
 .crossfade-eyebrow {
   margin: 0 0 1.5rem;
-  color: #e8cf91;
+  color: #d6ba68;
   font-size: 0.7rem;
   font-weight: 500;
   letter-spacing: 0.32em;
@@ -98,35 +75,22 @@ body {
 
 .crossfade-panel h2 {
   margin: 0;
-  color: #f3dfa5;
+  color: #f1e7cd;
   font-family: "Playfair Display", Georgia, serif;
   font-size: clamp(3.2rem, 7.2vw, 6.8rem);
   font-weight: 600;
   letter-spacing: -0.055em;
   line-height: 1.06;
-  background-image: linear-gradient(
-    112deg,
-    #d7bd7b 0%,
-    #fff4c8 17%,
-    #c5a45f 34%,
-    #fff7d7 50%,
-    #c6a45e 68%,
-    #f6e5ad 84%,
-    #b9944d 100%
-  );
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
 }
 
 .crossfade-panel h2 em {
-  color: #f6e5ad;
+  color: #d9b85b;
   font-style: normal;
 }
 
 .crossfade-copy {
   margin: 1.7rem 0 0;
-  color: rgb(250 242 222 / 88%);
+  color: #ddd6c4;
   font-size: clamp(0.95rem, 1.6vw, 1.1rem);
   letter-spacing: 0.02em;
 }
@@ -137,15 +101,15 @@ body {
   height: 2.6rem;
   place-items: center;
   margin-top: 2.2rem;
-  border: 1px solid rgb(224 199 132 / 74%);
+  border: 1px solid #c8a951;
   border-radius: 50%;
 }
 
 .crossfade-cue span {
   width: 0.6rem;
   height: 0.6rem;
-  border-right: 1px solid #f1d99a;
-  border-bottom: 1px solid #f1d99a;
+  border-right: 1px solid #d9b85b;
+  border-bottom: 1px solid #d9b85b;
   transform: translateY(-0.15rem) rotate(45deg);
 }
 
@@ -736,25 +700,25 @@ html {
 
 .countdown-panel {
   position: relative;
-  isolation: isolate;
   width: 100%;
   padding: clamp(1.5rem, 3vw, 2.4rem);
-  border-left: 1px solid rgb(228 203 139 / 72%);
-  background: transparent;
-  color: #fff8e7;
+  border: 1px solid #a68b4b;
+  background: #1c3328;
+  box-shadow: inset 0 0 0 5px #1c3328, inset 0 0 0 6px #756238;
+  color: #f1e7cd;
   text-align: center;
 }
 
 .countdown-eyebrow {
   margin: 0 0 0.65rem;
-  color: #e7cd8b;
+  color: #d6ba68;
   font-size: 0.62rem;
   font-weight: 500;
   letter-spacing: 0.2em;
 }
 
 .countdown-inner .section-heading {
-  color: #f4e8c9;
+  color: #f1e7cd;
   font-size: clamp(1.55rem, 2.6vw, 2rem);
 }
 
@@ -762,44 +726,36 @@ html {
   display: grid;
   width: 100%;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0;
+  gap: 0.5rem;
   margin: 1.2rem auto 0;
 }
 
 .countdown-unit {
   display: grid;
-  min-height: 6rem;
+  min-height: 6.25rem;
   align-content: center;
   gap: 0.35rem;
-  border-right: 1px solid rgb(224 199 132 / 46%);
-  background: transparent;
-}
-
-.countdown-unit:last-child {
-  border-right: 0;
+  border: 1px solid #655b3f;
+  background: #14251e;
 }
 
 .countdown-unit span {
-  color: #f1d99a;
+  color: #d9b85b;
   font-family: "Playfair Display", Georgia, serif;
   font-size: clamp(1.75rem, 3.2vw, 2.6rem);
   font-variant-numeric: tabular-nums;
   line-height: 1;
-  background-image: linear-gradient(110deg, #d3b36a 0%, #fff1bd 24%, #b9944d 49%, #ffefb0 72%, #d7b86f 100%);
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
 }
 
 .countdown-unit small {
-  color: rgb(246 235 207 / 84%);
+  color: #d8d0bb;
   font-size: 0.78rem;
 }
 
 .countdown-note {
   margin: 1rem 0 0;
-  color: rgb(246 235 207 / 84%);
-  font-size: 0.72rem;
+  color: #d8d0bb;
+  font-size: 8px;
   line-height: 1.7;
 }
 
@@ -1167,9 +1123,7 @@ html {
   .countdown-panel {
     width: min(100%, 32rem);
     justify-self: center;
-    padding: 1.5rem 0 0;
-    border-top: 1px solid rgb(255 248 231 / 38%);
-    border-left: 0;
+    padding: 1.5rem;
   }
 
   .event-summary {
@@ -1255,7 +1209,7 @@ html {
   }
 
   .countdown-note {
-    font-size: 0.65rem;
+    font-size: 8px;
   }
 
   .event-summary {
@@ -1301,7 +1255,7 @@ html {
   }
 
   .countdown-panel {
-    padding: 1.35rem 0 0;
+    padding: 1.25rem;
   }
 
   .countdown-unit small {
