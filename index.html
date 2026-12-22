@@ -69,7 +69,7 @@
       <div class="event-content places-page">
         <header class="places-page-header">
           <p class="places-page-kicker">CHRISTMAS EVENT 2026</p>
-          <h1 id="places-heading">OUR CHRISTMAS PLACES</h1>
+          <h1 id="places-heading"><span class="places-heading-title">OUR CHRISTMAS PLACES</span></h1>
           <span class="places-heading-ornament" aria-hidden="true">✦</span>
           <div class="places-countdown" data-countdown-target="2026-12-25T00:00:00+09:00" role="timer" aria-label="크리스마스 카운트다운" aria-live="off">
             <div>
@@ -126,6 +126,16 @@
                 <p class="section-eyebrow">CHRISTMAS EVENT 2026</p>
                 <h2 class="location-detail__title" id="location-dialog-title" data-location-dialog-title>장소 1</h2>
                 <p class="location-detail__description" data-location-dialog-description>장소 사진과 자세한 설명은 추후 추가할 예정입니다.</p>
+                <ol class="location-schedule" data-location-dialog-schedule aria-label="장소 5 일정" hidden>
+                  <li><time>10:00–11:30</time><span>준비</span></li>
+                  <li><time>11:30–12:30</time><span>이동</span></li>
+                  <li><time>12:30–13:30</time><span>식사 (크램드밀)</span></li>
+                  <li><time>13:30–15:30</time><span>구경</span></li>
+                  <li><time>15:30–16:30</time><span>도넛 수령 및 복귀</span></li>
+                  <li><time>16:30–18:00</time><span>낮잠</span></li>
+                  <li><time>18:00–19:30</time><span>저녁 준비</span></li>
+                  <li><time>19:30–</time><span>오찬 및 자유시간</span></li>
+                </ol>
                 <dl class="location-modal__info" data-location-dialog-info hidden>
                   <div><dt>주소</dt><dd data-location-dialog-address></dd></div>
                   <div><dt>전화번호</dt><dd><a data-location-dialog-phone></a></dd></div>
@@ -146,6 +156,13 @@
           <p>CHRISTMAS 2026</p>
           <span>따뜻한 크리스마스의 기억을 함께 나눠요.</span>
         </footer>
+        <button class="places-bottom-button" type="button" data-open-places-message>크리스마스 인사 보기</button>
+        <dialog class="places-message-dialog" id="places-message-dialog" aria-labelledby="places-message-title">
+          <button class="places-message-dialog__close" type="button" data-close-places-message aria-label="팝업 닫기">×</button>
+          <p class="places-message-dialog__eyebrow">A WARM CHRISTMAS WISH</p>
+          <h2 id="places-message-title">Merry Christmas</h2>
+          <p>소중한 사람들과 따뜻하고 행복한 크리스마스 보내세요.</p>
+        </dialog>
       </div>
     </main>
   </body>

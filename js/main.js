@@ -184,9 +184,11 @@ const locationDialog = document.querySelector("#location-dialog");
 
 if (locationGrid && locationDialog) {
   const dialogTitle = locationDialog.querySelector("[data-location-dialog-title]");
+  const dialogCard = locationDialog.querySelector(".location-modal__card");
   const dialogImage = locationDialog.querySelector("[data-location-dialog-image]");
   const dialogImageLabel = locationDialog.querySelector("[data-location-dialog-image-label]");
   const dialogDescription = locationDialog.querySelector("[data-location-dialog-description]");
+  const dialogSchedule = locationDialog.querySelector("[data-location-dialog-schedule]");
   const dialogInfo = locationDialog.querySelector("[data-location-dialog-info]");
   const dialogAddress = locationDialog.querySelector("[data-location-dialog-address]");
   const dialogPhone = locationDialog.querySelector("[data-location-dialog-phone]");
@@ -200,7 +202,7 @@ if (locationGrid && locationDialog) {
   };
   let openingCard = null;
 
-  if (!dialogTitle || !dialogImage || !dialogImageLabel || !dialogDescription || !dialogInfo || !dialogAddress || !dialogPhone || !dialogMap || !closeDialogButton) {
+  if (!dialogTitle || !dialogCard || !dialogImage || !dialogImageLabel || !dialogDescription || !dialogSchedule || !dialogInfo || !dialogAddress || !dialogPhone || !dialogMap || !closeDialogButton) {
     console.error("The location dialog is missing required content.");
   } else {
     locationGrid.addEventListener("click", (event) => {
@@ -218,9 +220,12 @@ if (locationGrid && locationDialog) {
       }
 
       const locationInfo = placeId === "4" ? naverMapPlace : null;
+      const showSchedule = placeId === "5";
+      dialogCard.classList.toggle("location-modal__card--image-third", ["2", "3", "4", "5"].includes(placeId));
       dialogTitle.textContent = locationInfo ? locationInfo.name : `장소 ${placeId}`;
-      dialogDescription.hidden = Boolean(locationInfo);
+      dialogDescription.hidden = Boolean(locationInfo) || showSchedule;
       dialogDescription.textContent = "장소 사진과 자세한 설명은 추후 추가할 예정입니다.";
+      dialogSchedule.hidden = !showSchedule;
       dialogInfo.hidden = !locationInfo;
       dialogMap.hidden = !locationInfo;
 
@@ -262,4 +267,19 @@ if (locationGrid && locationDialog) {
       }
     });
   }
+}
+
+const placesMessageButton = document.querySelector("[data-open-places-message]");
+const placesMessageDialog = document.querySelector("#places-message-dialog");
+const closePlacesMessageButton = placesMessageDialog?.querySelector("[data-close-places-message]");
+
+if (placesMessageButton && placesMessageDialog && closePlacesMessageButton) {
+  placesMessageButton.addEventListener("click", () => placesMessageDialog.showModal());
+  closePlacesMessageButton.addEventListener("click", () => placesMessageDialog.close());
+
+  placesMessageDialog.addEventListener("click", (event) => {
+    if (event.target === placesMessageDialog) {
+      placesMessageDialog.close();
+    }
+  });
 }
