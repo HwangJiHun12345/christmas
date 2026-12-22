@@ -69,7 +69,11 @@
       <div class="event-content places-page">
         <header class="places-page-header">
           <p class="places-page-kicker">CHRISTMAS EVENT 2026</p>
-          <h1 id="places-heading"><span class="places-heading-title">OUR CHRISTMAS PLACES</span></h1>
+          <h1 id="places-heading">
+            <img class="places-title-art places-title-art--left" src="images/holly-berry-gold.png" alt="" aria-hidden="true">
+            <span class="places-heading-title">OUR CHRISTMAS PLACES</span>
+            <img class="places-title-art places-title-art--right" src="images/poinsettia-gold.png" alt="" aria-hidden="true">
+          </h1>
           <span class="places-heading-ornament" aria-hidden="true">✦</span>
           <div class="places-countdown" data-countdown-target="2026-12-25T00:00:00+09:00" role="timer" aria-label="크리스마스 카운트다운" aria-live="off">
             <div>
@@ -149,11 +153,24 @@
           </dialog>
         </section>
 
-        <button class="places-bottom-button" type="button" data-open-places-message>크리스마스 인사 보기</button>
+        <button class="places-bottom-button" type="button" data-open-places-message>크리스마스 일정 보기</button>
         <dialog class="places-message-dialog" id="places-message-dialog" aria-labelledby="places-message-title">
           <button class="places-message-dialog__close" type="button" data-close-places-message aria-label="팝업 닫기">×</button>
           <p class="places-message-dialog__eyebrow">A WARM CHRISTMAS WISH</p>
           <h2 id="places-message-title">Merry Christmas</h2>
+          <div class="schedule-track">
+            <ol class="schedule-card-row" aria-label="일정 카드 6개">
+              <li><time>10:00</time><span>기상</span></li>
+              <li><time>12:30</time><span>점심 식사<br>(크램드밀)</span></li>
+              <li><time>13:30</time><span>동명동 구경<br>및 복귀</span></li>
+              <li><time>16:30</time><span>휴식</span></li>
+              <li><time>18:00</time><span>저녁 준비</span></li>
+              <li><time>19:30</time><span>선물 교환<br>및 자유시간</span></li>
+            </ol>
+            <div class="schedule-time-slots" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
           <p>소중한 사람들과 따뜻하고 행복한 크리스마스 보내세요.</p>
         </dialog>
       </div>
