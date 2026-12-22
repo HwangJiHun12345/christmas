@@ -272,14 +272,47 @@ if (locationGrid && locationDialog) {
 const placesMessageButton = document.querySelector("[data-open-places-message]");
 const placesMessageDialog = document.querySelector("#places-message-dialog");
 const closePlacesMessageButton = placesMessageDialog?.querySelector("[data-close-places-message]");
+const placesMessageSnow = placesMessageDialog?.querySelector(".places-message-snow");
 
-if (placesMessageButton && placesMessageDialog && closePlacesMessageButton) {
-  placesMessageButton.addEventListener("click", () => placesMessageDialog.showModal());
-  closePlacesMessageButton.addEventListener("click", () => placesMessageDialog.close());
+if (placesMessageButton && placesMessageDialog && closePlacesMessageButton && placesMessageSnow) {
+  let closeTimer = null;
+
+  const closePlacesMessage = () => {
+    if (closeTimer !== null) {
+      return;
+    }
+
+    placesMessageSnow.classList.remove("is-active");
+    const fadeDuration = reducedMotion.matches ? 0 : 1000;
+    closeTimer = window.setTimeout(() => {
+      placesMessageDialog.close();
+      closeTimer = null;
+    }, fadeDuration);
+  };
+
+  placesMessageButton.addEventListener("click", () => {
+    if (!placesMessageDialog.open) {
+      placesMessageDialog.showModal();
+    }
+
+    if (!reducedMotion.matches && placesMessageSnow.childElementCount === 0) {
+      addSnowflakes(placesMessageSnow, isSmallScreen ? 28 : 52, 2, 3);
+    }
+
+    void placesMessageSnow.offsetWidth;
+    placesMessageSnow.classList.add("is-active");
+  });
+
+  closePlacesMessageButton.addEventListener("click", closePlacesMessage);
 
   placesMessageDialog.addEventListener("click", (event) => {
     if (event.target === placesMessageDialog) {
-      placesMessageDialog.close();
+      closePlacesMessage();
     }
+  });
+
+  placesMessageDialog.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    closePlacesMessage();
   });
 }
