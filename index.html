@@ -21,6 +21,10 @@
           <div class="vignette" aria-hidden="true"></div>
           <div class="starfield" aria-hidden="true"></div>
           <div class="snowfall" aria-hidden="true"></div>
+          <img class="hero-frame-corner hero-frame-corner--top-left" src="images/main-frame-trimmed.png?v=3" alt="" aria-hidden="true">
+          <img class="hero-frame-corner hero-frame-corner--top-right" src="images/main-frame-trimmed.png?v=3" alt="" aria-hidden="true">
+          <img class="hero-frame-corner hero-frame-corner--bottom-left" src="images/main-frame-trimmed.png?v=3" alt="" aria-hidden="true">
+          <img class="hero-frame-corner hero-frame-corner--bottom-right" src="images/main-frame-trimmed.png?v=3" alt="" aria-hidden="true">
 
           <header class="greeting">
             <p class="eyebrow"><span></span> A WINTER NIGHT <span></span></p>
@@ -67,6 +71,10 @@
       </div>
 
       <div class="event-content places-page">
+        <img class="places-page-frame-corner places-page-frame-corner--top-left" src="images/sub-frame.png" alt="" aria-hidden="true">
+        <img class="places-page-frame-corner places-page-frame-corner--top-right" src="images/sub-frame.png" alt="" aria-hidden="true">
+        <img class="places-page-frame-corner places-page-frame-corner--bottom-left" src="images/sub-frame.png" alt="" aria-hidden="true">
+        <img class="places-page-frame-corner places-page-frame-corner--bottom-right" src="images/sub-frame.png" alt="" aria-hidden="true">
         <header class="places-page-header">
           <p class="places-page-kicker">CHRISTMAS EVENT 2026</p>
           <h1 id="places-heading">
@@ -74,7 +82,7 @@
             <span class="places-heading-title">OUR CHRISTMAS PLACES</span>
             <img class="places-title-art places-title-art--right" src="images/poinsettia-gold.png" alt="" aria-hidden="true">
           </h1>
-          <span class="places-heading-ornament" aria-hidden="true">✦</span>
+          <span class="places-heading-ornament" aria-hidden="true">&nbsp;</span>
           <div class="places-countdown" data-countdown-target="2026-12-25T00:00:00+09:00" role="timer" aria-label="크리스마스 카운트다운" aria-live="off">
             <div>
               <span data-countdown-days>--</span><small>DAY</small>
@@ -96,24 +104,24 @@
             <button class="location-card" type="button" data-location-id="1" aria-haspopup="dialog" aria-controls="location-dialog">
               <span class="location-card__image location-art location-art--1" aria-hidden="true"></span>
               <span class="location-card__image-label">사진 준비 중</span>
-              <span class="location-card__caption"><small>01</small><strong>장소 1</strong><span class="location-card__description">장소 소개를 준비하고 있어요.</span><span class="location-card__place">위치 정보 준비 중</span></span>
+              <span class="location-card__caption"><small>01</small><strong>집</strong><span class="location-card__description">장소 소개를 준비하고 있어요.</span><span class="location-card__place">위치 정보 준비 중</span></span>
             </button>
-            <button class="location-card" type="button" data-location-id="2" aria-haspopup="dialog" aria-controls="location-dialog">
+            <button class="location-card" type="button" data-location-id="2">
               <span class="location-card__image location-art location-art--2" aria-hidden="true"></span>
               <span class="location-card__image-label">사진 준비 중</span>
               <span class="location-card__caption"><small>02</small><strong>크램드밀</strong><span class="location-card__description">브런치와 파스타를 즐기는 동명동 카페.</span><span class="location-card__place">광주 동구 동명로26번길 17</span></span>
             </button>
-            <button class="location-card" type="button" data-location-id="3" aria-haspopup="dialog" aria-controls="location-dialog">
+            <button class="location-card" type="button" data-location-id="3">
               <span class="location-card__image location-art location-art--3" aria-hidden="true"></span>
               <span class="location-card__image-label">사진 준비 중</span>
               <span class="location-card__caption"><small>03</small><strong>롯데백화점 광주점</strong><span class="location-card__description">쇼핑과 식사를 함께 즐길 수 있는 도심 백화점.</span><span class="location-card__place">광주 동구 독립로 268</span></span>
             </button>
-            <button class="location-card" type="button" data-location-id="4" aria-haspopup="dialog" aria-controls="location-dialog">
+            <button class="location-card" type="button" data-location-id="4">
               <span class="location-card__image location-art location-art--4" aria-hidden="true"></span>
               <span class="location-card__image-label">사진 준비 중</span>
               <span class="location-card__caption"><small>04</small><strong>크리스피크림도넛</strong><span class="location-card__description">도넛과 커피를 즐기는 달콤한 휴식.</span><span class="location-card__place">롯데백화점 광주점 지하 1층</span></span>
             </button>
-            <button class="location-card" type="button" data-location-id="5" aria-haspopup="dialog" aria-controls="location-dialog">
+            <button class="location-card" type="button" data-location-id="5">
               <span class="location-card__image location-art location-art--5" aria-hidden="true"></span>
               <span class="location-card__image-label">사진 준비 중</span>
               <span class="location-card__caption"><small>05</small><strong>국립아시아문화전당</strong><span class="location-card__description">전시와 공연, 문화 프로그램을 만나는 공간.</span><span class="location-card__place">광주 동구 문화전당로 38</span></span>
@@ -122,14 +130,20 @@
 
           <dialog class="location-modal" id="location-dialog" aria-labelledby="location-dialog-title">
             <article class="location-detail-card location-modal__card">
-              <div class="location-detail__image location-art location-art--1" data-location-dialog-image role="img" aria-label="장소 1 사진 준비 중">
+              <div class="location-detail__image location-art location-art--1" data-location-dialog-image role="img" aria-label="집 사진 준비 중">
                 <span class="location-detail__image-label" data-location-dialog-image-label>장소 사진 준비 중</span>
               </div>
               <div class="location-detail__content location-modal__content">
                 <button class="location-modal__close" type="button" data-location-dialog-close aria-label="닫기">×</button>
+                <div class="location-modal__place-details">
                 <p class="section-eyebrow">CHRISTMAS EVENT 2026</p>
-                <h2 class="location-detail__title" id="location-dialog-title" data-location-dialog-title>장소 1</h2>
+                <h2 class="location-detail__title" id="location-dialog-title" data-location-dialog-title>집</h2>
                 <p class="location-detail__description" data-location-dialog-description>장소 사진과 자세한 설명은 추후 추가할 예정입니다.</p>
+                <section class="place-one-cards" data-place-one-cards aria-label="집에서 보내는 주요 순간" hidden>
+                  <article class="place-one-card"><img src="images/home-01-rest.png" alt="크리스마스 식탁에서 휴식"><div><h3>따뜻한 휴식</h3><p>포근한 공간에서 천천히 하루를 시작해요.</p></div></article>
+                  <article class="place-one-card"><img src="images/home-02-pizza-making.png" alt="함께 만드는 크리스마스 피자"><div><h3>함께 만드는 피자</h3><p>좋아하는 재료를 올려 특별한 한 끼를 만들어요.</p></div></article>
+                  <article class="place-one-card"><img src="images/home-03-gift-exchange.png" alt="크리스마스 선물 교환"><div><h3>선물과 추억</h3><p>마음을 나누며 크리스마스를 기념해요.</p></div></article>
+                </section>
                 <ol class="location-schedule" data-location-dialog-schedule aria-label="장소 5 일정" hidden>
                   <li><time>10:00–11:30</time><span>준비</span></li>
                   <li><time>11:30–12:30</time><span>이동</span></li>
@@ -148,6 +162,16 @@
                 <a class="location-detail__map" data-location-dialog-map href="#" target="_blank" rel="noopener noreferrer" hidden>
                   네이버 지도에서 보기 <span aria-hidden="true">↗</span>
                 </a>
+                </div>
+                <section class="location-menu" data-location-dialog-menu aria-label="크램드밀 대표 메뉴" hidden>
+                  <h3>대표 메뉴</h3>
+                  <ul>
+                    <li><img class="location-menu__image" src="images/schedule-05.png" alt="따뜻한 스프 사진"><div><span>오늘의 스프</span><strong>8,000원</strong></div></li>
+                    <li><img class="location-menu__image" src="images/place-02.jpg" alt="브런치 메뉴 사진"><div><span>레몬크림 프렌치토스트</span><strong>17,000원</strong></div></li>
+                    <li><img class="location-menu__image" src="images/schedule-02.png" alt="크림 파스타 메뉴 사진"><div><span>소이크림 라자냐</span><strong>20,000원</strong></div></li>
+                    <li><img class="location-menu__image" src="images/place-02.jpg" alt="샌드위치 메뉴 사진"><div><span>대파드레싱 잠봉 샌드위치</span><strong>15,000원</strong></div></li>
+                  </ul>
+                </section>
               </div>
             </article>
           </dialog>

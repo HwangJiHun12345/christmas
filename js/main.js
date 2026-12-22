@@ -89,9 +89,7 @@ const addSnowflakes = (container, count, minSize = 2, sizeRange = 3) => {
 };
 
 if (!reducedMotion.matches) {
-  const snowfallCount = isSmallScreen ? 32 : isUhdScreen ? 224 : 56;
-
-  addSnowflakes(document.querySelector(".snowfall"), snowfallCount, isUhdScreen ? 3 : 2, isUhdScreen ? 4 : 3);
+  addSnowflakes(document.querySelector(".snowfall"), 110, 3, 5);
 
   const shootingStarCount = isSmallScreen ? 3 : isUhdScreen ? 8 : 5;
 
@@ -188,12 +186,14 @@ if (locationGrid && locationDialog) {
   const dialogImage = locationDialog.querySelector("[data-location-dialog-image]");
   const dialogImageLabel = locationDialog.querySelector("[data-location-dialog-image-label]");
   const dialogDescription = locationDialog.querySelector("[data-location-dialog-description]");
+  const placeOneCards = locationDialog.querySelector("[data-place-one-cards]");
   const dialogSchedule = locationDialog.querySelector("[data-location-dialog-schedule]");
   const dialogInfo = locationDialog.querySelector("[data-location-dialog-info]");
   const dialogAddress = locationDialog.querySelector("[data-location-dialog-address]");
   const dialogPhone = locationDialog.querySelector("[data-location-dialog-phone]");
   const dialogPhoneRow = locationDialog.querySelector("[data-location-dialog-phone-row]");
   const dialogHours = locationDialog.querySelector("[data-location-dialog-hours]");
+  const dialogMenu = locationDialog.querySelector("[data-location-dialog-menu]");
   const dialogMap = locationDialog.querySelector("[data-location-dialog-map]");
   const closeDialogButton = locationDialog.querySelector("[data-location-dialog-close]");
   const naverMapPlaces = {
@@ -202,33 +202,33 @@ if (locationGrid && locationDialog) {
       address: "광주광역시 동구 동명로26번길 17 가동",
       phone: "0507-1463-1294",
       hours: "11:00–22:00 · 브레이크타임 15:00–17:00 · 매주 화요일 휴무",
-      mapUrl: "https://map.naver.com/p/search/%ED%81%AC%EB%9E%A8%EB%93%9C%EB%B0%80"
+      mapUrl: "https://map.naver.com/p/search/%ED%81%AC%EB%9E%A8%EB%93%9C%EB%B0%80?c=15.00,0,0,0,dh&placePath=%2Fhome%3Ffrom%3Dmap%26fromPanelNum%3D1%26additionalHeight%3D76%26timestamp%3D202612221618%26locale%3Dko%26svcName%3Dmap_pcv5%26searchText%3D%ED%81%AC%EB%9E%A8%EB%93%9C%EB%B0%80"
     },
     "3": {
       name: "롯데백화점 광주점",
       address: "광주광역시 동구 독립로 268",
       phone: "062-221-0313",
       hours: "월–목 10:30–20:00 · 금–일 10:30–20:30 · 지점 휴점일 별도",
-      mapUrl: "https://map.naver.com/p/search/%EB%A1%AF%EB%8D%B0%EB%B0%B1%ED%99%94%EC%A0%90%20%EA%B4%91%EC%A3%BC%EC%A0%90/place/12133962"
+      mapUrl: "https://map.naver.com/p/search/%EB%A1%AF%EB%8D%B0%EB%B0%B1%ED%99%94%EC%A0%90%20%EA%B4%91%EC%A3%BC%EC%A0%90/place/12133962?c=15.00,0,0,0,dh&placePath=%2Fhome%3Fbk_query%3D%EB%A1%AF%EB%8D%B0%EB%B0%B1%ED%99%94%EC%A0%90%20%EA%B4%91%EC%A3%BC%EC%A0%90%26entry%3Dbmp%26from%3Dmap%26fromPanelNum%3D2%26timestamp%3D202612221619%26locale%3Dko%26svcName%3Dmap_pcv5%26searchText%3D%EB%A1%AF%EB%8D%B0%EB%B0%B1%ED%99%94%EC%A0%90%20%EA%B4%91%EC%A3%BC%EC%A0%90"
     },
     "4": {
       name: "크리스피크림도넛 롯데백광주점",
       address: "광주광역시 동구 독립로 268, 롯데백화점 광주점 지하 1층",
       phone: "",
       hours: "백화점 영업시간에 따라 운영 시간이 달라질 수 있습니다.",
-      mapUrl: "https://map.naver.com/p/search/%EB%A1%AF%EB%8D%B0%EB%B0%B1%ED%99%94%EC%A0%90%20%ED%81%AC%EB%A6%AC%EC%8A%A4%ED%94%BC/place/1054553067"
+      mapUrl: "https://map.naver.com/p/search/%EB%A1%AF%EB%8D%B0%EB%B0%B1%ED%99%94%EC%A0%90%20%ED%81%AC%EB%A6%AC%EC%8A%A4%ED%94%BC/place/1054553067?c=15.00,0,0,0,dh&placePath=%2Fhome%3Fbk_query%3D%EB%A1%AF%EB%8D%B0%EB%B0%B1%ED%99%94%EC%A0%90%20%ED%81%AC%EB%A6%AC%EC%8A%A4%ED%94%BC%26entry%3Dbmp%26from%3Dmap%26fromPanelNum%3D2%26timestamp%3D202612221620%26locale%3Dko%26svcName%3Dmap_pcv5%26searchText%3D%EB%A1%AF%EB%8D%B0%EB%B0%B1%ED%99%94%EC%A0%90%20%ED%81%AC%EB%A6%AC%EC%8A%A4%ED%94%BC"
     },
     "5": {
       name: "국립아시아문화전당(ACC)",
       address: "광주광역시 동구 문화전당로 38",
       phone: "1899-5566",
       hours: "화·목·금·일 10:00–18:00 · 수·토 10:00–20:00 · 월요일 및 1월 1일 휴관 (시설·행사별 상이)",
-      mapUrl: "https://map.naver.com/p/search/ACC/place/37039338"
+      mapUrl: "https://map.naver.com/p/search/ACC/place/37039338?c=15.00,0,0,0,dh&placePath=%2Fhome%3Fbk_query%3DACC%26entry%3Dbmp%26fromPanelNum%3D2%26locale%3Dko%26searchText%3DACC%26svcName%3Dmap_pcv5%26timestamp%3D202612221620%26filterType%3D%EC%97%85%EC%B2%B4"
     }
   };
   let openingCard = null;
 
-  if (!dialogTitle || !dialogCard || !dialogImage || !dialogImageLabel || !dialogDescription || !dialogSchedule || !dialogInfo || !dialogAddress || !dialogPhone || !dialogPhoneRow || !dialogHours || !dialogMap || !closeDialogButton) {
+  if (!dialogTitle || !dialogCard || !dialogImage || !dialogImageLabel || !dialogDescription || !dialogSchedule || !dialogInfo || !dialogAddress || !dialogPhone || !dialogPhoneRow || !dialogHours || !dialogMenu || !dialogMap || !closeDialogButton) {
     console.error("The location dialog is missing required content.");
   } else {
     locationGrid.addEventListener("click", (event) => {
@@ -246,12 +246,24 @@ if (locationGrid && locationDialog) {
       }
 
       const locationInfo = naverMapPlaces[placeId] ?? null;
+
+      if (locationInfo) {
+        window.location.assign(locationInfo.mapUrl);
+        return;
+      }
+
       dialogCard.classList.toggle("location-modal__card--image-third", ["2", "3", "4", "5"].includes(placeId));
-      dialogTitle.textContent = locationInfo ? locationInfo.name : `장소 ${placeId}`;
-      dialogDescription.hidden = Boolean(locationInfo);
+      dialogCard.classList.toggle("location-modal__card--with-menu", placeId === "2");
+      dialogCard.classList.toggle("location-modal__card--with-place-one", placeId === "1");
+      dialogTitle.textContent = locationInfo ? locationInfo.name : placeId === "1" ? "집" : `장소 ${placeId}`;
+      dialogDescription.hidden = placeId === "1";
       dialogDescription.textContent = "장소 사진과 자세한 설명은 추후 추가할 예정입니다.";
+      if (placeOneCards) {
+        placeOneCards.hidden = placeId !== "1";
+      }
       dialogSchedule.hidden = true;
       dialogInfo.hidden = !locationInfo;
+      dialogMenu.hidden = placeId !== "2";
       dialogMap.hidden = !locationInfo;
 
       if (locationInfo) {
@@ -268,7 +280,7 @@ if (locationGrid && locationDialog) {
       dialogImage.classList.remove("location-art--1", "location-art--2", "location-art--3", "location-art--4", "location-art--5");
       dialogImage.classList.add(`location-art--${placeId}`);
       dialogImageLabel.textContent = "장소 사진 준비 중";
-      dialogImage.setAttribute("aria-label", `${locationInfo ? locationInfo.name : `장소 ${placeId}`} 사진 준비 중`);
+      dialogImage.setAttribute("aria-label", `${locationInfo ? locationInfo.name : placeId === "1" ? "집" : `장소 ${placeId}`} 사진 준비 중`);
       openingCard = card;
       locationDialog.showModal();
     });
