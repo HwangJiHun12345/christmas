@@ -192,17 +192,43 @@ if (locationGrid && locationDialog) {
   const dialogInfo = locationDialog.querySelector("[data-location-dialog-info]");
   const dialogAddress = locationDialog.querySelector("[data-location-dialog-address]");
   const dialogPhone = locationDialog.querySelector("[data-location-dialog-phone]");
+  const dialogPhoneRow = locationDialog.querySelector("[data-location-dialog-phone-row]");
+  const dialogHours = locationDialog.querySelector("[data-location-dialog-hours]");
   const dialogMap = locationDialog.querySelector("[data-location-dialog-map]");
   const closeDialogButton = locationDialog.querySelector("[data-location-dialog-close]");
-  const naverMapPlace = {
-    name: "크리스피크림도넛 롯데백화점 광주점",
-    address: "광주광역시 동구 독립로 268, 롯데백화점 광주점 지하 1층",
-    phone: "0507-1385-1070",
-    mapUrl: "https://map.naver.com/p/entry/place/1054553067?lng=126.9120563&lat=35.1545675&placePath=%2Fhome&entry=plt&searchType=place"
+  const naverMapPlaces = {
+    "2": {
+      name: "크램드밀",
+      address: "광주광역시 동구 동명로26번길 17 가동",
+      phone: "0507-1463-1294",
+      hours: "11:00–22:00 · 브레이크타임 15:00–17:00 · 매주 화요일 휴무",
+      mapUrl: "https://map.naver.com/p/search/%ED%81%AC%EB%9E%A8%EB%93%9C%EB%B0%80"
+    },
+    "3": {
+      name: "롯데백화점 광주점",
+      address: "광주광역시 동구 독립로 268",
+      phone: "062-221-0313",
+      hours: "월–목 10:30–20:00 · 금–일 10:30–20:30 · 지점 휴점일 별도",
+      mapUrl: "https://map.naver.com/p/search/%EB%A1%AF%EB%8D%B0%EB%B0%B1%ED%99%94%EC%A0%90%20%EA%B4%91%EC%A3%BC%EC%A0%90/place/12133962"
+    },
+    "4": {
+      name: "크리스피크림도넛 롯데백광주점",
+      address: "광주광역시 동구 독립로 268, 롯데백화점 광주점 지하 1층",
+      phone: "",
+      hours: "백화점 영업시간에 따라 운영 시간이 달라질 수 있습니다.",
+      mapUrl: "https://map.naver.com/p/search/%EB%A1%AF%EB%8D%B0%EB%B0%B1%ED%99%94%EC%A0%90%20%ED%81%AC%EB%A6%AC%EC%8A%A4%ED%94%BC/place/1054553067"
+    },
+    "5": {
+      name: "국립아시아문화전당(ACC)",
+      address: "광주광역시 동구 문화전당로 38",
+      phone: "1899-5566",
+      hours: "화·목·금·일 10:00–18:00 · 수·토 10:00–20:00 · 월요일 및 1월 1일 휴관 (시설·행사별 상이)",
+      mapUrl: "https://map.naver.com/p/search/ACC/place/37039338"
+    }
   };
   let openingCard = null;
 
-  if (!dialogTitle || !dialogCard || !dialogImage || !dialogImageLabel || !dialogDescription || !dialogSchedule || !dialogInfo || !dialogAddress || !dialogPhone || !dialogMap || !closeDialogButton) {
+  if (!dialogTitle || !dialogCard || !dialogImage || !dialogImageLabel || !dialogDescription || !dialogSchedule || !dialogInfo || !dialogAddress || !dialogPhone || !dialogPhoneRow || !dialogHours || !dialogMap || !closeDialogButton) {
     console.error("The location dialog is missing required content.");
   } else {
     locationGrid.addEventListener("click", (event) => {
@@ -219,26 +245,29 @@ if (locationGrid && locationDialog) {
         return;
       }
 
-      const locationInfo = placeId === "4" ? naverMapPlace : null;
-      const showSchedule = placeId === "5";
+      const locationInfo = naverMapPlaces[placeId] ?? null;
       dialogCard.classList.toggle("location-modal__card--image-third", ["2", "3", "4", "5"].includes(placeId));
       dialogTitle.textContent = locationInfo ? locationInfo.name : `장소 ${placeId}`;
-      dialogDescription.hidden = Boolean(locationInfo) || showSchedule;
+      dialogDescription.hidden = Boolean(locationInfo);
       dialogDescription.textContent = "장소 사진과 자세한 설명은 추후 추가할 예정입니다.";
-      dialogSchedule.hidden = !showSchedule;
+      dialogSchedule.hidden = true;
       dialogInfo.hidden = !locationInfo;
       dialogMap.hidden = !locationInfo;
 
       if (locationInfo) {
         dialogAddress.textContent = locationInfo.address;
+        dialogPhoneRow.hidden = !locationInfo.phone;
         dialogPhone.textContent = locationInfo.phone;
-        dialogPhone.href = `tel:${locationInfo.phone.replace(/-/g, "")}`;
+        dialogPhone.href = locationInfo.phone ? `tel:${locationInfo.phone.replace(/-/g, "")}` : "";
+        dialogHours.textContent = locationInfo.hours;
         dialogMap.href = locationInfo.mapUrl;
+      } else {
+        dialogPhoneRow.hidden = false;
       }
 
       dialogImage.classList.remove("location-art--1", "location-art--2", "location-art--3", "location-art--4", "location-art--5");
       dialogImage.classList.add(`location-art--${placeId}`);
-      dialogImageLabel.textContent = locationInfo ? "매장 사진 준비 중" : "장소 사진 준비 중";
+      dialogImageLabel.textContent = "장소 사진 준비 중";
       dialogImage.setAttribute("aria-label", `${locationInfo ? locationInfo.name : `장소 ${placeId}`} 사진 준비 중`);
       openingCard = card;
       locationDialog.showModal();
@@ -296,7 +325,7 @@ if (placesMessageButton && placesMessageDialog && closePlacesMessageButton && pl
     }
 
     if (!reducedMotion.matches && placesMessageSnow.childElementCount === 0) {
-      addSnowflakes(placesMessageSnow, isSmallScreen ? 28 : 52, 2, 3);
+      addSnowflakes(placesMessageSnow, 110, 3, 5);
     }
 
     void placesMessageSnow.offsetWidth;

@@ -2325,6 +2325,11 @@ html {
   opacity: 1;
 }
 
+.places-message-snow .snowflake {
+  opacity: 0.88;
+  box-shadow: 0 0 12px rgb(255 255 255 / 86%), 0 0 22px rgb(225 239 255 / 56%);
+}
+
 .places-message-dialog__close,
 .places-message-dialog__eyebrow,
 .places-message-dialog h2,
@@ -2458,6 +2463,14 @@ html {
   background-position: center;
   background-size: cover;
   box-shadow: inset 0 0 0 4px rgb(201 172 101 / 12%), 0 0.5rem 1.3rem rgb(0 0 0 / 18%);
+  transition: filter 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+  cursor: pointer;
+}
+
+.schedule-card-row li:hover {
+  border-color: #f5d89a;
+  filter: brightness(1.16);
+  box-shadow: inset 0 0 0 4px rgb(245 216 154 / 28%), 0 0.9rem 2rem rgb(225 189 107 / 28%);
 }
 
 .schedule-card-row li:nth-child(1) {
